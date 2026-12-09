@@ -20,9 +20,11 @@ def local_now(thread: dict) -> datetime:
 
 
 def parse_date(s) -> date | None:
+    if not (isinstance(s, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", s)):
+        return None
     try:
         return date.fromisoformat(s)
-    except (TypeError, ValueError):
+    except ValueError:
         return None
 
 

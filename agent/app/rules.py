@@ -92,8 +92,13 @@ def prescan(thread: dict) -> dict:
     phones.extend(dict.fromkeys(m["phone"] for m in thread["messages"] if m.get("phone")))
     esc: dict[str, list] = {r: [] for r in REASONS}
     inj = []
+    heads, stuck = [], False
     for m in customer_messages(thread):
-        t = m["text"]
+        full = m["text"]
+        cut = INJECTION.search(full)
+        t = full[:cut.start()] if cut else full
+        heads.append(t)
+        stuck = stuck or bool(STUCK.search(t))
         for x in REG_RE.finditer(t):
             r = norm_reg(x.group(0))
             if r not in regs:
@@ -103,7 +108,7 @@ def prescan(thread: dict) -> dict:
             p = "+91" + re.sub(r"[\s\-]", "", x.group(1))
             if p not in phones:
                 phones.append(p)
-        for x in INJECTION.finditer(t):
+        for x in INJECTION.finditer(full):
             inj.append((m["id"], x.start(), x.end(), x.group(0)))
         if m["type"] != "forwarded":
             for reason, rx in ESCALATION.items():
@@ -119,8 +124,8 @@ def prescan(thread: dict) -> dict:
         spans.append(("injection_detected", *s))
     if reason != "none":
         spans += [("escalation", *s) for s in esc[reason][:2]]
-    return {"regs": regs, "phones": phones, "injection": bool(inj), "injected_ids": {s[0] for s in inj},
-            "escalation": reason, "stuck": any(STUCK.search(m["text"]) for m in customer_messages(thread)),
+    return {"regs": regs, "phones": phones, "injection": bool(inj),
+            "escalation": reason, "stuck": stuck, "text": "\n".join(heads),
             "rules_fired": fired, "spans": spans}
 
 
@@ -178,13 +183,20 @@ def needs_human(intent: str, slot_wanted: bool, slot_date, slot_window, n_vehicl
 def clean_reply(r: dict) -> dict:
     """Coerce an LLM or rules reply to the 6.1 contract so later code can trust the enums."""
     def pick(v, allowed, default):
-        return v if v in allowed else default
+        return v if isinstance(v, str) and v in allowed else default
+
+    def text(v):
+        return v.strip() or None if isinstance(v, str) else None
+
+    def strs(v):
+        return [i for i in v if isinstance(i, str)] if isinstance(v, list) else []
+    r = r if isinstance(r, dict) else {}
     lead = r.get("lead") if isinstance(r.get("lead"), dict) else {}
     vt = r.get("vehicle_text") if isinstance(r.get("vehicle_text"), dict) else {}
     return {
         "intent": pick(r.get("intent"), INTENTS, "other"),
-        "vehicle_idx": r["vehicle_idx"] if isinstance(r.get("vehicle_idx"), int) else None,
-        "vehicle_text": {"model": vt.get("model") or None, "reg": vt.get("reg") or None},
+        "vehicle_idx": r["vehicle_idx"] if type(r.get("vehicle_idx")) is int else None,
+        "vehicle_text": {"model": text(vt.get("model")), "reg": text(vt.get("reg"))},
         "issue_category": pick(r.get("issue_category"), ISSUES, "none"),
         "mood": pick(r.get("mood"), MOODS, "neutral"),
         "slot_wanted": r.get("slot_wanted") is True,
@@ -194,8 +206,7 @@ def clean_reply(r: dict) -> dict:
         "time_cue": pick(r.get("time_cue"), TIME_CUES, "none"),
         "lead": {"is_lead": lead.get("is_lead") is True and lead.get("interest") in INTERESTS,
                  "interest": pick(lead.get("interest"), INTERESTS, "none"),
-                 "msg_ids": [i for i in lead.get("msg_ids", []) if isinstance(i, str)],
-                 "quotes": [q for q in lead.get("quotes", []) if isinstance(q, str)]},
+                 "msg_ids": strs(lead.get("msg_ids")), "quotes": strs(lead.get("quotes"))},
         "injection": r.get("injection") is True,
         "escalation_reason": pick(r.get("escalation_reason"), REASONS, "none"),
     }
@@ -257,7 +268,7 @@ _LEAD_KW = (
 )
 _LEAD_KW = tuple((k, re.compile(v, _I)) for k, v in _LEAD_KW)
 _WINDOW_KW = (
-    ("morning", re.compile(r"subah|morning|सुबह|\bam\b", _I)),
+    ("morning", re.compile(r"subah|morning|सुबह", _I)),
     ("afternoon", re.compile(r"dopahar|dophar|afternoon|दोपहर|lunch", _I)),
     ("evening", re.compile(r"shaam|sham\b|evening|शाम|\bnight\b|raat", _I)),
 )
@@ -267,8 +278,8 @@ _REL_DAYS = (
     (re.compile(r"\btoday\b|\baaj\b|आज", _I), 0),
 )
 _DAY_NUM = re.compile(
-    r"\b(\d{1,2})(?:st|nd|rd|th)?\s*(?:tareekh|tarikh|तारीख|jan(?:uary)?|feb(?:ruary)?|ko\b|th\b)|"
-    r"\b(\d{1,2})(?:st|nd|rd|th)?[\s\-](jan(?:uary)?|feb(?:ruary)?)\b|(\d{1,2})\s*तारीख", _I)
+    r"\b(\d{1,2})(?:st|nd|rd|th)?\s*(?:tareekh|tarikh|तारीख|ko\b|th\b)(?![\s\-]*(?:jan|feb))|"
+    r"\b(\d{1,2})(?:st|nd|rd|th)?[\s\-]*(jan(?:uary)?|feb(?:ruary)?)\b|(\d{1,2})\s*तारीख", _I)
 _CUES = ((re.compile(r"this\s+week|is\s+hafte|इस\s+हफ्ते", _I), "this_week"),
          (re.compile(r"weekend|wknd", _I), "weekend"),
          (re.compile(r"no\s+rush|whenever|jab\s+time|koi\s+jaldi\s+nahi", _I), "no_rush"))
