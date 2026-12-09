@@ -6,6 +6,8 @@ from pathlib import Path
 
 import httpx
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from . import pipeline, settings
 from .pipeline import VALIDATOR  # noqa: F401  (kept for tests that import it from here)
@@ -124,3 +126,24 @@ async def run_sample(sample_id: str):
     _runs["n"] += 1
     thread = json.loads((_sample_dir() / f"{sample_id}.json").read_text(encoding="utf-8"))
     return await run_thread(thread)
+
+
+def _web_dist() -> Path | None:
+    for base in (Path(__file__).resolve().parents[2], Path(__file__).resolve().parents[1]):
+        d = base / "web" / "dist"
+        if (d / "index.html").exists():
+            return d
+    return None
+
+
+DIST = _web_dist()
+if DIST:
+    app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def spa(path: str):
+        if path.split("/")[0] in ("api", "process", "health"):
+            raise HTTPException(404, "Not found")
+        f = (DIST / path).resolve()
+        # Real files (favicon) are served as is; every other path gets the app shell.
+        return FileResponse(f if f.is_file() and DIST in f.parents else DIST / "index.html")

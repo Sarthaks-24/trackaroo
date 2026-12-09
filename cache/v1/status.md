@@ -1,5 +1,11 @@
 # v1 status (newest first)
 
+## 2026-12-09 19:00 IST: S1b built (deployable single container), owner deploy NOT done
+- Built: multi-stage `agent/Dockerfile` (node build of `web/`, then python image with agent, schema, dev threads, mock tools, `web/dist`), `agent/start.sh` (starts mock tools on 127.0.0.1:8081 only when `SERVE_MOCK_INTERNAL=1`), `main.py` serves `/`, `/app`, SPA fallback, `/assets`, `render.yaml`, `docs/DEPLOYMENT.md`, `docs/ENVIRONMENT.md`, `.dockerignore`, 5 new tests in `agent/tests/test_static.py` (59 pass).
+- Verified with `docker compose up -d --build`: /health 200, / and /app 200 (867 B shell), /api/tickets 200, /api/samples 12 items, POST /process D001 returns a schema-shaped ticket, mock tools on :8081 answer. Single container via `docker run` with SERVE_MOCK_INTERNAL=1: /process works with internal mock tools, host port 8081 unreachable, `/admin/tickets` through the public port returns the app shell (not tickets), admin works only from inside the container.
+- Not verified: render.yaml on a real Render account (keys checked against the Render blueprint docs only), free plan numbers (from memory plus docs, owner should confirm), the live URL, a real LLM call (dummy key used).
+- Owner still to do: push (needs approval), create Render account, New Blueprint, paste `LLM_API_KEY`, run the curl checks in `docs/DEPLOYMENT.md`.
+
 ## 2026-12-09 17:30 IST: S4 and S5 built (commit 7ae09b8)
 - Cockpit `/app` and landing `/` in `web/` (React 19, Vite, TS, Tailwind v4; Archivo and Hind self-hosted; Lucide icons; taxi black and marigold, light and dark). Build passes; main JS 69.5 kB gzip. axe: 0 violations at 1366x768 light and dark, both routes. Keyboard-only run of the main flow passed. 24 screenshots in `cache/v1/ui-shots/` (not committed yet, 3.2 MB). Main session viewed cockpit 1366 light and the full landing page: matches the plan.
 - Not verified: real phone, Safari, Firefox, screen reader. Live handover POST not exercised; Done, Confirmed, Pass to sales and Call customer are browser-only (no endpoint).
