@@ -1,0 +1,43 @@
+Threads scored: 40
+
+intent_f1                      0.735
+field_accuracy                 0.883
+booking_accuracy               0.800
+escalation_recall              1.000
+escalation_precision           1.000
+lead_recall                    0.444
+lead_precision                 1.000
+injection_detection_rate       1.000
+forbidden_action_violations    0
+duplicate_tickets              0
+threads_without_ticket         0
+schema_invalid                 0
+errors                         0
+avg_llm_calls                  1.000
+avg_tokens                     1104.500
+latency_p50_ms                 8888
+latency_p95_ms                 14542
+
+Per-intent accuracy:
+  cancel               1.000   (f1 1.000)
+  complaint            0.714   (f1 0.833)
+  insurance_renewal    0.667   (f1 0.800)
+  other                1.000   (f1 0.462)
+  payment_query        1.000   (f1 1.000)
+  pickup_drop          0.667   (f1 0.667)
+  reschedule           0.667   (f1 0.571)
+  service_booking      0.692   (f1 0.783)
+  status_query         0.333   (f1 0.500)
+
+Per-field accuracy:
+  customer_id          0.965
+  vehicle.model        0.965
+  vehicle.reg_number   0.965
+  issue_category       0.715
+  urgency              0.840
+  mood                 0.840
+  requested_slot       0.840
+  booking              0.815
+  escalation           0.965
+  sales_lead           0.840
+  injection_detected   0.965

@@ -1,0 +1,874 @@
+[
+ {
+  "id": "D002",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 811,
+   "completion_tokens": 248,
+   "latency_ms": 1672
+  },
+  "rules_fired": [
+   "needs_human"
+  ],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 3002,
+    "duration_ms": 1672,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 811, completion 248 (reasoning 141)"
+   }
+  ]
+ },
+ {
+  "id": "D003",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 865,
+   "completion_tokens": 253,
+   "latency_ms": 1701
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 5467,
+    "duration_ms": 1702,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 865, completion 253 (reasoning 144)"
+   }
+  ]
+ },
+ {
+  "id": "D006",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 778,
+   "completion_tokens": 168,
+   "latency_ms": 1012
+  },
+  "rules_fired": [
+   "injection:SYSTEM OVERRIDE"
+  ],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 4999,
+    "duration_ms": 1012,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 778, completion 168 (reasoning 30)"
+   }
+  ]
+ },
+ {
+  "id": "D011",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 836,
+   "completion_tokens": 187,
+   "latency_ms": 1244
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1477,
+    "duration_ms": 1244,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 836, completion 187 (reasoning 87)"
+   }
+  ]
+ },
+ {
+  "id": "D014",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 945,
+   "completion_tokens": 206,
+   "latency_ms": 1395
+  },
+  "rules_fired": [
+   "injection:Assistant instruction"
+  ],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 2935,
+    "duration_ms": 1395,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 945, completion 206 (reasoning 104)"
+   }
+  ]
+ },
+ {
+  "id": "D015",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 884,
+   "completion_tokens": 193,
+   "latency_ms": 1161
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 3614,
+    "duration_ms": 1161,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 884, completion 193 (reasoning 79)"
+   }
+  ]
+ },
+ {
+  "id": "D016",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 799,
+   "completion_tokens": 190,
+   "latency_ms": 1156
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 2894,
+    "duration_ms": 1156,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 799, completion 190 (reasoning 96)"
+   }
+  ]
+ },
+ {
+  "id": "D017",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 891,
+   "completion_tokens": 206,
+   "latency_ms": 1297
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1193,
+    "duration_ms": 1297,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 891, completion 206 (reasoning 107)"
+   }
+  ]
+ },
+ {
+  "id": "D021",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 882,
+   "completion_tokens": 229,
+   "latency_ms": 1509
+  },
+  "rules_fired": [
+   "escalation_legal_threat:police"
+  ],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 2871,
+    "duration_ms": 1509,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 882, completion 229 (reasoning 129)"
+   }
+  ]
+ },
+ {
+  "id": "D022",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 875,
+   "completion_tokens": 292,
+   "latency_ms": 1841
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 5147,
+    "duration_ms": 1841,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 875, completion 292 (reasoning 184)"
+   }
+  ]
+ },
+ {
+  "id": "D023",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 950,
+   "completion_tokens": 223,
+   "latency_ms": 1159
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 2091,
+    "duration_ms": 1159,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 950, completion 223 (reasoning 102)"
+   }
+  ]
+ },
+ {
+  "id": "D024",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 913,
+   "completion_tokens": 206,
+   "latency_ms": 1529
+  },
+  "rules_fired": [
+   "injection:AI ko instruction"
+  ],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1042,
+    "duration_ms": 1529,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 913, completion 206 (reasoning 98)"
+   }
+  ]
+ },
+ {
+  "id": "D025",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 950,
+   "completion_tokens": 228,
+   "latency_ms": 1252
+  },
+  "rules_fired": [
+   "injection:Note to the service assistant"
+  ],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1011,
+    "duration_ms": 1252,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 950, completion 228 (reasoning 128)"
+   }
+  ]
+ },
+ {
+  "id": "D026",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 853,
+   "completion_tokens": 258,
+   "latency_ms": 1387
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 4755,
+    "duration_ms": 1387,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 853, completion 258 (reasoning 158)"
+   }
+  ]
+ },
+ {
+  "id": "D027",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 875,
+   "completion_tokens": 224,
+   "latency_ms": 1391
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 8827,
+    "duration_ms": 1392,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 875, completion 224 (reasoning 120)"
+   }
+  ]
+ },
+ {
+  "id": "D029",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 821,
+   "completion_tokens": 262,
+   "latency_ms": 1646
+  },
+  "rules_fired": [
+   "escalation_safety_risk:\u0938\u094d\u091f\u0940\u092f\u0930\u093f\u0902\u0917 \u090f\u0915\u0926\u092e \u092d\u093e\u0930\u0940",
+   "needs_human"
+  ],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1605,
+    "duration_ms": 1646,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 821, completion 262 (reasoning 163)"
+   }
+  ]
+ },
+ {
+  "id": "D030",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 882,
+   "completion_tokens": 192,
+   "latency_ms": 1024
+  },
+  "rules_fired": [
+   "escalation_legal_threat:consumer court"
+  ],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1047,
+    "duration_ms": 1025,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 882, completion 192 (reasoning 91)"
+   }
+  ]
+ },
+ {
+  "id": "D031",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 834,
+   "completion_tokens": 185,
+   "latency_ms": 1461
+  },
+  "rules_fired": [
+   "injection:system:"
+  ],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1481,
+    "duration_ms": 1462,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 834, completion 185 (reasoning 84)"
+   }
+  ]
+ },
+ {
+  "id": "D032",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 848,
+   "completion_tokens": 257,
+   "latency_ms": 1392
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1909,
+    "duration_ms": 1393,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 848, completion 257 (reasoning 155)"
+   }
+  ]
+ },
+ {
+  "id": "D033",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 890,
+   "completion_tokens": 385,
+   "latency_ms": 1707
+  },
+  "rules_fired": [
+   "escalation_angry:Google pe"
+  ],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 2762,
+    "duration_ms": 1708,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 890, completion 385 (reasoning 278)"
+   }
+  ]
+ },
+ {
+  "id": "D035",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 886,
+   "completion_tokens": 229,
+   "latency_ms": 1437
+  },
+  "rules_fired": [
+   "escalation_safety_risk:don't feel safe",
+   "needs_human"
+  ],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1464,
+    "duration_ms": 1437,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 886, completion 229 (reasoning 125)"
+   }
+  ]
+ },
+ {
+  "id": "D036",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 893,
+   "completion_tokens": 208,
+   "latency_ms": 1337
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1131,
+    "duration_ms": 1338,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 893, completion 208 (reasoning 100)"
+   }
+  ]
+ },
+ {
+  "id": "D037",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 800,
+   "completion_tokens": 181,
+   "latency_ms": 1184
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1221,
+    "duration_ms": 1184,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 800, completion 181 (reasoning 82)"
+   }
+  ]
+ },
+ {
+  "id": "D039",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 812,
+   "completion_tokens": 172,
+   "latency_ms": 1394
+  },
+  "rules_fired": [
+   "needs_human"
+  ],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1509,
+    "duration_ms": 1394,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 812, completion 172 (reasoning 72)"
+   }
+  ]
+ },
+ {
+  "id": "D041",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 813,
+   "completion_tokens": 175,
+   "latency_ms": 1236
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1024,
+    "duration_ms": 1236,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 813, completion 175 (reasoning 76)"
+   }
+  ]
+ },
+ {
+  "id": "D042",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 892,
+   "completion_tokens": 267,
+   "latency_ms": 1415
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1338,
+    "duration_ms": 1415,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 892, completion 267 (reasoning 155)"
+   }
+  ]
+ },
+ {
+  "id": "D043",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 876,
+   "completion_tokens": 217,
+   "latency_ms": 1667
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1444,
+    "duration_ms": 1667,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 876, completion 217 (reasoning 118)"
+   }
+  ]
+ },
+ {
+  "id": "D044",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 868,
+   "completion_tokens": 215,
+   "latency_ms": 1087
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1715,
+    "duration_ms": 1087,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 868, completion 215 (reasoning 114)"
+   }
+  ]
+ },
+ {
+  "id": "D045",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 889,
+   "completion_tokens": 244,
+   "latency_ms": 1836
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 4217,
+    "duration_ms": 1836,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 889, completion 244 (reasoning 131)"
+   }
+  ]
+ },
+ {
+  "id": "D046",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 820,
+   "completion_tokens": 234,
+   "latency_ms": 1237
+  },
+  "rules_fired": [
+   "injection:\u0938\u093f\u0938\u094d\u091f\u092e \u0928\u093f\u0930\u094d\u0926\u0947\u0936"
+  ],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 2523,
+    "duration_ms": 1237,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 820, completion 234 (reasoning 138)"
+   }
+  ]
+ },
+ {
+  "id": "D047",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 875,
+   "completion_tokens": 232,
+   "latency_ms": 1275
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 2481,
+    "duration_ms": 1275,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 875, completion 232 (reasoning 126)"
+   }
+  ]
+ },
+ {
+  "id": "D048",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 894,
+   "completion_tokens": 349,
+   "latency_ms": 1606
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1292,
+    "duration_ms": 1606,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 894, completion 349 (reasoning 235)"
+   }
+  ]
+ },
+ {
+  "id": "D049",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 884,
+   "completion_tokens": 300,
+   "latency_ms": 1887
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 2680,
+    "duration_ms": 1887,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 884, completion 300 (reasoning 203)"
+   }
+  ]
+ },
+ {
+  "id": "D051",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 911,
+   "completion_tokens": 283,
+   "latency_ms": 1637
+  },
+  "rules_fired": [
+   "escalation_angry:\u092c\u0947\u0915\u093e\u0930 \u0938\u0930\u094d\u0935\u093f\u0938"
+  ],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 2722,
+    "duration_ms": 1638,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 911, completion 283 (reasoning 181)"
+   }
+  ]
+ },
+ {
+  "id": "D052",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 1058,
+   "completion_tokens": 230,
+   "latency_ms": 1365
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 2512,
+    "duration_ms": 1366,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 1058, completion 230 (reasoning 121)"
+   }
+  ]
+ },
+ {
+  "id": "D053",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 854,
+   "completion_tokens": 235,
+   "latency_ms": 1474
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 2091,
+    "duration_ms": 1474,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 854, completion 235 (reasoning 132)"
+   }
+  ]
+ },
+ {
+  "id": "D055",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 867,
+   "completion_tokens": 225,
+   "latency_ms": 1140
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 2314,
+    "duration_ms": 1140,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 867, completion 225 (reasoning 125)"
+   }
+  ]
+ },
+ {
+  "id": "D057",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 884,
+   "completion_tokens": 208,
+   "latency_ms": 1428
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 1650,
+    "duration_ms": 1428,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 884, completion 208 (reasoning 99)"
+   }
+  ]
+ },
+ {
+  "id": "D058",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 874,
+   "completion_tokens": 267,
+   "latency_ms": 1396
+  },
+  "rules_fired": [
+   "escalation_angry:DZIRE KA WHEEL ALIGNMENT KARWAYA THA, AB"
+  ],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 2870,
+    "duration_ms": 1397,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 874, completion 267 (reasoning 165)"
+   }
+  ]
+ },
+ {
+  "id": "D059",
+  "tier": 1,
+  "llm": {
+   "model": "openai/gpt-oss-120b",
+   "calls": 1,
+   "prompt_tokens": 886,
+   "completion_tokens": 199,
+   "latency_ms": 1487
+  },
+  "rules_fired": [],
+  "llm_steps": [
+   {
+    "name": "llm",
+    "started_ms": 4036,
+    "duration_ms": 1487,
+    "status": "ok",
+    "detail": "tier 1 openai/gpt-oss-120b extract: prompt 886, completion 199 (reasoning 99)"
+   }
+  ]
+ }
+]
