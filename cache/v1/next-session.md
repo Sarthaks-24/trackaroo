@@ -16,6 +16,8 @@ Deadline: 2026-12-10 11:59 IST. Only commits before it count. Aim to submit the 
 Stop-Process -Id 6416
 ```
 
+Note: build leftovers were cleaned on 2026-12-09 (`web/node_modules`, `web/dist`, Docker images and build cache). Before running tests locally, run `cd web && npm ci && npm run build`; without `web/dist` 5 static-serving tests skip (357 pass, 5 skipped instead of 362). `docker compose up --build` builds the web app itself.
+
 ### B. In the new session, paste this
 
 > Continue Trackaroo from `cache/v1/next-session.md`. The key in `.env` is fresh and I checked N blind labels (changes: none / list). Do section C. Do not push anything yet.
