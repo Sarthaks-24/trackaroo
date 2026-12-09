@@ -4,7 +4,7 @@ An agent that reads a car dealership's WhatsApp and SMS threads, writes one stru
 
 Gaadi Desk is the working product name (Trackaroo Round 2 take-home, Service Desk Agent). It lives in one constant in `web/src/brand.ts`.
 
-Live URL: `[S6: fill live URL]` (landing page at `/`, advisor cockpit at `/app`, agent at `POST /process`).
+Live URL: <https://trackaroo.onrender.com> (landing page at `/`, advisor cockpit at `/app`, agent at `POST /process`).
 
 ## Who it is for
 

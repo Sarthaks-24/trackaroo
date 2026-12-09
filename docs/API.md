@@ -1,6 +1,6 @@
 # API
 
-Base URL: `http://localhost:8000` locally, `[S6: fill live URL]` when deployed. Routes come from `agent/app/main.py`.
+Base URL: `http://localhost:8000` locally, `https://trackaroo.onrender.com` when deployed. Routes come from `agent/app/main.py`.
 
 | Route | Method | Success | Errors |
 |---|---|---|---|

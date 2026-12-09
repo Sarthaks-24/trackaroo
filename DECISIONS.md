@@ -32,4 +32,4 @@ The model reads the thread: intent, mood, issue, date and window, lead, injectio
 - **Intent:** complaints (0.71) and status queries (0.67) are still confused with other intents on tune.
 - **Data quirk:** D052 and D055 both expect slot `S0118E`, which has one seat left; in a sorted run the second gets a 409. Reported, not worked around.
 - **State:** traces and handovers are in memory and lost on restart; Done and Confirm buttons live in the browser only. Live runs are capped at 50 a day.
-- **Not tested:** a real phone, Safari, Firefox, a screen reader, the Hindi copy with a Hindi speaker. Render blueprint not yet run `[S6: update after deploy]`.
+- **Not tested:** a real phone, Safari, Firefox, a screen reader, the Hindi copy with a Hindi speaker. The Render deploy was checked on 2026-12-10 with `/health`, `/`, `/app`, `/api/samples` and one `/process` call; the free plan sleeps when idle, so the first request can take about a minute.
