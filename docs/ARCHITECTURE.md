@@ -121,4 +121,4 @@ See `API.md` for request and response examples.
 
 The cockpit reads `/api/*`. If the API is empty or unreachable it shows bundled example tickets and says so. Technical detail (model, tokens, steps, raw JSON) is in a collapsed "Behind the scenes" drawer. Done, Confirmed, Pass to sales and Call customer are stored in the browser only. See `web/README.md`.
 
-At start-up the store loads one fixture trace (`agent/app/fixtures/sample_001.json`). Baked traces from the final held-out run are planned and not built `[S6: fill after the held-out run]`.
+At start-up the store loads one fixture trace (`agent/app/fixtures/sample_001.json`). Any trace files in `agent/app/fixtures/baked/` are loaded as well. `scripts/bake_traces.py` copies the traces of a held-out run there. The cockpit has an English and Hindi label switch; customer messages are never translated.

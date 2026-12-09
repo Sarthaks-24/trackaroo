@@ -37,5 +37,5 @@ Held-out numbers: `[S6: fill from results.json]`.
 - Intent errors remain on reschedule vs new booking and on complaints, issue_category and urgency.
 - D052 and D055 both expect slot `S0118E`, which has one seat left.
 - Traces and handovers are kept in memory and are lost on restart. Done, Confirmed, Pass to sales and Call customer are browser-only.
-- `eval/harness.py` and `results.json` do not exist yet. The Hindi label toggle is not built.
+- The cockpit labels switch between English and Hindi (Devanagari). The landing page is English only. Hindi copy was written by the AI and has not been reviewed by a Hindi speaker.
 - Not tested: a real Render deploy, a real phone, Safari, Firefox, a screen reader.

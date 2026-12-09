@@ -57,14 +57,16 @@ Do not set `LLM_DEV_CACHE=1` on a shared or live host. It stores LLM replies on 
 
 ## Held-out harness
 
-`python eval/harness.py` is planned and does not exist yet `[S6: fill after building eval/harness.py]`. The plan:
+`python eval/harness.py --agent http://localhost:8000 --tools http://localhost:8081` runs the final held-out evaluation, once. It does this:
 
 1. Copy the 20 holdout threads and the 40 self-labelled threads (`dev/unlabelled/`) with their labels into temp folders.
 2. Run each thread once against the agent and score once with the kit scorer, with the mock tools failing at 15% and the real tier chain.
-3. Refuse to write results if any thread was served from the dev cache.
+3. Refuse to write results if any thread was served from the dev cache, if a trace is missing or older than the run, or if `SIM_TIER1_CUTOFF` or `LLM_DEV_CACHE` is set in its shell.
 4. Write `eval/runs/<timestamp>/` and `results.json` with `intent_f1`, `field_accuracy`, `escalation_recall`, `avg_llm_calls`, `avg_tokens`.
 
-Until then, the tune and holdout splits can be run with `scripts/run_split.sh <tune|holdout> <out-dir>` (Git Bash or WSL). It starts its own agent on port 8000 and mock tools on port 8081, so run `docker compose down` first. It needs `LLM_API_KEY` exported in that shell, and it spends real tokens: about 44K for 40 threads. It writes `outputs/`, `score.txt` and `traces/` into the out dir.
+`python eval/harness.py --dry-run` checks the held-out set (60 threads, all labelled, no overlap with the tune split) without starting anything. `--sim-cap` writes only `eval/runs/<timestamp>-sim-cap/` and never `results.json`. To make the traces visible in the cockpit, run `python scripts/bake_traces.py eval/runs/<timestamp>` and rebuild the image.
+
+The tune and holdout splits alone can be run with `scripts/run_split.sh <tune|holdout> <out-dir>` (Git Bash or WSL). It starts its own agent on port 8000 and mock tools on port 8081, so run `docker compose down` first. It needs `LLM_API_KEY` exported in that shell, and it spends real tokens: about 44K for 40 threads. It writes `outputs/`, `score.txt` and `traces/` into the out dir.
 
 Run the holdout split once at the end only. The tune split was used to choose the prompt and rules.
 
