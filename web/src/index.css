@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Archivo Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url("../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Hind";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../node_modules/@fontsource/hind/files/hind-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Hind";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("../node_modules/@fontsource/hind/files/hind-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Hind";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../node_modules/@fontsource/hind/files/hind-devanagari-400-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+@font-face {
+  font-family: "Hind";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("../node_modules/@fontsource/hind/files/hind-devanagari-600-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+
+/* Colours are defined once here. light-dark() picks the value for the active theme. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(oklch(0.97 0.004 250), oklch(0.16 0.006 260));
+  --surface: light-dark(oklch(1 0 0), oklch(0.21 0.007 260));
+  --surface-2: light-dark(oklch(0.94 0.006 250), oklch(0.27 0.008 260));
+  --ink: light-dark(oklch(0.2 0.01 260), oklch(0.96 0.004 95));
+  --ink-2: light-dark(oklch(0.4 0.01 260), oklch(0.8 0.008 260));
+  --line: light-dark(oklch(0.84 0.006 260), oklch(0.36 0.008 260));
+  --accent: oklch(0.84 0.17 85);
+  --on-accent: oklch(0.17 0.01 90);
+  --focus: light-dark(oklch(0.2 0.01 260), oklch(0.84 0.17 85));
+  --danger: light-dark(oklch(0.46 0.19 27), oklch(0.78 0.14 27));
+  --danger-bg: light-dark(oklch(0.95 0.03 27), oklch(0.27 0.06 27));
+  --ok: light-dark(oklch(0.42 0.12 150), oklch(0.8 0.14 150));
+  --wait: light-dark(oklch(0.42 0.1 250), oklch(0.8 0.09 250));
+  --mark-bg: light-dark(oklch(0.9 0.14 90), oklch(0.42 0.09 85));
+  --radius-s: 0.375rem;
+  --radius-m: 0.75rem;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-ok: var(--ok);
+  --color-wait: var(--wait);
+  --color-mark: var(--mark-bg);
+  --radius-s: var(--radius-s);
+  --radius-m: var(--radius-m);
+  --font-display: "Archivo Variable", system-ui, sans-serif;
+  --font-body: "Hind", system-ui, sans-serif;
+}
+
+@layer base {
+html { font-size: 106.25%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+p, li { text-wrap: pretty; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-s);
+}
+}
+
+mark.finding {
+  background: var(--mark-bg);
+  color: var(--ink);
+  border-radius: 0.125rem;
+  padding: 0 0.125rem;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@layer components {
+.btn-main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+.btn-main:hover { filter: brightness(0.94); }
+.btn-main:disabled { cursor: progress; opacity: 0.7; }
+
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+}
+.btn-quiet:hover { background: var(--surface-2); }
+}
+
+[popover] {
+  margin: 0;
+  inset: 4.25rem 1rem auto auto;
+  max-width: min(32rem, calc(100vw - 2rem));
+  padding: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-body { animation: open 160ms ease-out; }
+  @keyframes open { from { opacity: 0; transform: translateY(0.5rem); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
+
+@layer components {
+.hero :focus-visible { outline-color: var(--on-accent); }
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.5rem;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: var(--on-accent);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+.btn-ink:hover { filter: brightness(1.25); }
+.btn-ink:focus-visible { outline-color: var(--on-accent); }
+
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 62%;
+  letter-spacing: -0.01em;
+}
+}
