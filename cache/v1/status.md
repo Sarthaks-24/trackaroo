@@ -1,5 +1,13 @@
 # v1 status (newest first)
 
+## 2026-12-09 18:30 IST: S1b, S2 done; S3 run 1 on the tune split
+- S1b (254634a): multi-stage Dockerfile, `start.sh`, SPA serving, `render.yaml`, `docs/DEPLOYMENT.md`, `docs/ENVIRONMENT.md`. Verified by running compose and a single `docker run` container; `/admin/*` of the mock tools is not reachable from outside. Not done: the owner deploy; `render.yaml` not run on a real Render account.
+- S2 (65d4175): tiers, token bucket, 429 handling, dev cache, SIM cutoff; 85 tests pass. Tune run 1 (old prompt): intent_f1 0.735, field_accuracy 0.883, avg tokens 1104.5, 1.0 calls.
+- S3 run 1 (`cache/v1/s3-tune-run1/`, prompt changed: intent is the main ask not the last line, side asks go to lead, issue_category rule, lead hints): intent_f1 0.817, field_accuracy 0.887, booking_accuracy 0.875, lead_recall 0.889, escalation recall and precision 1.0, injection 1.0, 0 duplicates, 0 missing tickets, 0 schema errors. avg tokens 1187.8 (worse, D31 still open), avg calls 0.975.
+- One thread (D055) came back as the internal fallback ticket with 0 LLM calls. Re-run alone it worked (booked S0118E, tier 1). Cause not found because that run did not keep traces; `scripts/run_split.sh` now saves every trace.
+- Remaining tune misses (run 1): reschedule vs service_booking when the day changes inside one chat (D022, D052, D057); complaint read as pickup_drop or service_booking (D029, D033, D035); issue_category none where a fault is named (D030, D051, D055); urgency (5). Prompt edited again for the first two (not yet run).
+- Groq budget: about 145K of the 200K tokens in the current UTC day are used (resets 05:30 IST). No more real runs tonight; next real run after 05:30 IST.
+
 ## 2026-12-09 16:11 IST (system clock): S2 gate result (agent track)
 - Built: `agent/app/tiers.py` (tier chain, 429 and 5xx rules, repair, SIM cutoff), async `call_llm` with token bucket (8,000/min per model), exhausted-until-00:00-UTC state and env-gated dev cache in `llm.py`, `llm` trace steps, free-slot list in the `slot_availability` step detail, escalation spans grown to whole words. `LLM_PROVIDER` other than `groq` runs tier 3 only (tests use it). Post-rules already routed LLM output through `clean_reply`, booking, urgency, escalation (legal > safety > angry, phrase OR LLM) and exact-substring lead quotes; no change needed there.
 - Tests: 85 pytest pass (54 existing plus S1 additions, 26 new in `test_s2.py`: bucket pacing and reconcile, fenced JSON, repair, short 429 retry, long and daily 429 to tier 2, tier 2 fail to tier 3, under 40 s to tier 3, usage sums all attempts, dev cache flag, SIM cutoff, total outage gives one ticket). No Groq calls in tests.
