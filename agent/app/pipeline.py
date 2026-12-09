@@ -6,7 +6,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from . import dates, rules, tools
+from . import dates, rules, tiers, tools
 
 _candidates = [Path(__file__).resolve().parents[1] / "schema", Path(__file__).resolve().parents[2] / "schema"]
 SCHEMA_PATH = next(p for p in _candidates if p.exists()) / "ticket.schema.json"
@@ -19,8 +19,8 @@ NO_USAGE = {"llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
 
 async def extract(thread: dict, customer: dict | None, remaining_s: float = 75.0):
     """The single LLM seam. Returns (reply in the PLAN 6.1 shape, usage, tier).
-    Usage has llm_calls, prompt_tokens, completion_tokens and optionally model and latency_ms."""
-    return rules.tier3_extract(thread, customer), dict(NO_USAGE), 3
+    Usage has llm_calls, prompt_tokens, completion_tokens, model, latency_ms and the attempts for the trace."""
+    return await tiers.run(thread, customer, remaining_s)
 
 
 def fallback_ticket(thread_id: str) -> dict:
@@ -83,6 +83,8 @@ async def _analyse(thread, client, steps, fired, spans):
     customer = await _find_customer(client, steps, deadline, pre, fired)
     reply, usage, tier = await extract(thread, customer, max(0.0, deadline - time.monotonic()))
     reply = rules.clean_reply(reply)
+    for a in usage.get("attempts", []):
+        steps.add_at("llm", a["started"], a["ended"], a["status"], a["detail"])
     if customer is None and reply["vehicle_text"]["reg"]:
         reg = rules.norm_reg(reply["vehicle_text"]["reg"])
         if reg not in pre["regs"]:

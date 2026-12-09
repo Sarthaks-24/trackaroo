@@ -67,3 +67,15 @@ def stub_offline(request):
     main.app.state.http = httpx.AsyncClient(transport=httpx.MockTransport(down), base_url="http://x")
     yield
     del main.app.state.http
+
+
+@pytest.fixture(autouse=True)
+def llm_state(request, monkeypatch):
+    """Only test_s2 talks to the (mocked) LLM; every other module runs the rules-only tier."""
+    from app import llm, tiers
+    llm.reset_state()
+    tiers.reset_sim()
+    if request.module.__name__ != "test_s2":
+        monkeypatch.setenv("LLM_PROVIDER", "rules")
+    yield
+    llm.reset_state()

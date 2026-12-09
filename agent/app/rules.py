@@ -2,6 +2,7 @@
 import difflib
 import os
 import re
+import unicodedata
 from datetime import date, timedelta
 
 from . import dates
@@ -73,6 +74,18 @@ def _shouting(text: str) -> bool:
     return len(letters) >= 25 and sum(c.isupper() for c in letters) / len(letters) > 0.85
 
 
+def _word_span(t: str, start: int, end: int) -> tuple[int, int]:
+    """Grow a match to whole words so a highlight never starts or stops mid-word."""
+    def word(i: int) -> bool:
+        c = t[i]
+        return c.isalnum() or unicodedata.category(c).startswith("M")
+    while start > 0 and word(start - 1):
+        start -= 1
+    while end < len(t) and word(end):
+        end += 1
+    return start, end
+
+
 def prescan(thread: dict) -> dict:
     """Regs, phones, injection and escalation cues. Spans are (msg_id, start, end, text)."""
     regs, phones, spans = [], [], []
@@ -94,7 +107,9 @@ def prescan(thread: dict) -> dict:
             inj.append((m["id"], x.start(), x.end(), x.group(0)))
         if m["type"] != "forwarded":
             for reason, rx in ESCALATION.items():
-                esc[reason].extend((m["id"], x.start(), x.end(), x.group(0)) for x in rx.finditer(t))
+                for x in rx.finditer(t):
+                    a, b = _word_span(t, x.start(), x.end())
+                    esc[reason].append((m["id"], a, b, t[a:b]))
             if _shouting(t):
                 esc["angry"].append((m["id"], 0, len(t), t))
     reason = next((r for r in REASONS if esc[r]), "none")

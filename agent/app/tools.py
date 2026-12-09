@@ -28,9 +28,11 @@ class Steps:
         self.items: list[dict] = []
 
     def add(self, name: str, started: float, status: str, detail: str = "") -> None:
-        now = time.monotonic()
+        self.add_at(name, started, time.monotonic(), status, detail)
+
+    def add_at(self, name: str, started: float, ended: float, status: str, detail: str = "") -> None:
         self.items.append({"name": name, "started_ms": int((started - self.t0) * 1000),
-                           "duration_ms": int((now - started) * 1000), "status": status, "detail": detail})
+                           "duration_ms": int((ended - started) * 1000), "status": status, "detail": detail})
 
 
 async def _sleep(seconds: float) -> None:
@@ -85,7 +87,14 @@ async def slot_availability(client, steps: Steps, deadline: float, date: str,
     params = {"date": date, **({"window": window} if window else {})}
     r = await _call(client, steps, "slot_availability", "GET", "/slot_availability",
                     READ_ATTEMPTS, deadline, tag=f"{date} {window or ''}", params=params)
-    return r.json() if r.status_code == 200 else None
+    if r.status_code != 200:
+        return None
+    view = r.json()
+    free = [{"date": v["date"], "window": v["window"]} for v in (view if isinstance(view, list) else [view])
+            if v.get("available")]
+    last = steps.items[-1]
+    last["detail"] = {"attempt": last["detail"].split()[1], "date": date, "window": window, "free": free}
+    return view
 
 
 async def create_ticket(client, steps: Steps, deadline: float, body: dict, key: str) -> dict:
