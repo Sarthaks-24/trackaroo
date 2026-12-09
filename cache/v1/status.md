@@ -1,5 +1,19 @@
 # v1 status (newest first)
 
+## 2026-12-09 17:30 IST: S4 and S5 built (commit 7ae09b8)
+- Cockpit `/app` and landing `/` in `web/` (React 19, Vite, TS, Tailwind v4; Archivo and Hind self-hosted; Lucide icons; taxi black and marigold, light and dark). Build passes; main JS 69.5 kB gzip. axe: 0 violations at 1366x768 light and dark, both routes. Keyboard-only run of the main flow passed. 24 screenshots in `cache/v1/ui-shots/` (not committed yet, 3.2 MB). Main session viewed cockpit 1366 light and the full landing page: matches the plan.
+- Not verified: real phone, Safari, Firefox, screen reader. Live handover POST not exercised; Done, Confirmed, Pass to sales and Call customer are browser-only (no endpoint).
+- Open items for the agent side: evidence span for D035 is cut mid-word ("n't feel safe"); "nearby free slots" needs `steps[slot_availability].detail.free` as a list; static serving of `web/dist` from the agent not wired yet.
+- Hindi toggle not built (Nice).
+
+## 2026-12-09 17:55 IST: S1 gate result (agent track)
+- Built in `agent/app/`: `tools.py` (retries, steps), `dates.py` (urgency), `rules.py` (pre-scan, vehicle, lead, needs_human, booking table, tier 3 extractor), `pipeline.py` (flow plus the single `extract()` seam), `main.py` (in-memory trace store, `/api/*`, sample runs capped 50/day), one fixture trace `SAMPLE-001`.
+- Tests: 54 pytest tests pass (retry on 503, idempotency with `X-Test-Force-Fail` before and after commit, no duplicate on repeated `/process`, every booking-table row, urgency, injection, D022, D052/D055 409 race, D078, all 60 labelled threads at 15% failures: all valid, one ticket each).
+- Real HTTP run, 60 labelled threads, mock tools at FAILURE_RATE 0.15 and 1-3 s delays, kit `run_dev.py` + `score.py`: schema_invalid 0, errors 0, duplicate_tickets 0, threads_without_ticket 0 (tier 3 only, so these are rules-only numbers: intent_f1 0.692, field_accuracy 0.873).
+- Tune split (40 threads), rules-only, needs_human experiment (D18): forced true = field_accuracy 0.335, intent_f1 0.651; rule-based (false unless 6.6) = field_accuracy 0.895, intent_f1 0.651. Kept rule-based as default. `TIER3_NEEDS_HUMAN=1` stays as an experiment flag.
+- Caveat: escalation and injection phrases were extended from reading all 60 labelled threads (plan allows Hinglish variants from dev threads), so rules-only escalation 1.0 on tune is optimistic for the holdout. Tier 3 scores above are not held-out numbers.
+- Not done in this entry: owner spot-check of 10 blind labels (still pending).
+
 ## 2026-12-09 16:10 IST: S0 gate result
 - Gate passed: compose starts both services, stub agent returns schema-valid tickets (60/60, `schema_invalid` 0), missing env var exits naming it, 3 pytest tests pass. Commit `2e73aa3`.
 - Token probe, 20 tune threads, gpt-oss-120b, 0 429s, 0 parse failures. First prompt: 1433 mean (max 1566), intent 14/20. Main session trimmed the prompt (compact calendar, tighter guide): 1105 mean (max 1266), prompt 869, completion 236 of which reasoning 129, intent 16/20. Still over the 900 target (D31).
