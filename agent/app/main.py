@@ -5,8 +5,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 import httpx
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import pipeline, settings
@@ -16,6 +16,8 @@ SETTINGS = settings.load()
 FIXTURES = Path(__file__).parent / "fixtures"
 SAMPLE_IDS = ["D001", "D002", "D004", "D006", "D008", "D011", "D021", "D029", "D031", "D039", "D047", "D053"]
 RUN_SAMPLE_CAP = 50
+MAX_BODY = {"/process": 256_000}
+MAX_BODY_DEFAULT = 4_000
 
 TRACES: dict[str, dict] = {}
 _runs = {"day": None, "n": 0}
@@ -30,7 +32,7 @@ def _sample_dir() -> Path | None:
 
 
 def load_fixtures() -> None:
-    for f in sorted(FIXTURES.glob("*.json")):
+    for f in sorted([*FIXTURES.glob("*.json"), *(FIXTURES / "baked").glob("*.json")]):
         t = json.loads(f.read_text(encoding="utf-8"))
         TRACES[t["thread_id"]] = t
 
@@ -50,6 +52,17 @@ async def lifespan(_app):
 
 
 app = FastAPI(title="Trackaroo service desk agent", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def limit_body(request: Request, call_next):
+    if request.method == "POST":
+        size = request.headers.get("content-length", "0")
+        if "transfer-encoding" in request.headers or not size.isdigit():
+            return JSONResponse({"detail": "Send a Content-Length header"}, 411)
+        if int(size) > MAX_BODY.get(request.url.path, MAX_BODY_DEFAULT):
+            return JSONResponse({"detail": "Request body too large"}, 413)
+    return await call_next(request)
 
 
 @app.get("/health")
@@ -92,7 +105,10 @@ def get_ticket(thread_id: str):
 def handover(thread_id: str, body: dict | None = None):
     if thread_id not in TRACES:
         raise HTTPException(404, "No such ticket")
-    TRACES[thread_id]["handover"] = {"by": (body or {}).get("by", "advisor"),
+    by = (body or {}).get("by", "advisor")
+    if not isinstance(by, str) or not 0 < len(by) <= 80:
+        raise HTTPException(422, "by must be a text of 1 to 80 characters")
+    TRACES[thread_id]["handover"] = {"by": by,
                                      "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     return TRACES[thread_id]["handover"]
 

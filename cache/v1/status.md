@@ -1,5 +1,11 @@
 # v1 status (newest first)
 
+## 2026-12-09 S6 prep: harness, baked traces, security checks (no real run, no LLM call)
+- Built: `eval/harness.py` (held-out = 20 holdout + 40 self-labelled; one `run_threads`, one `score()`; fetches every trace; refuses with exit 2 and no `results.json` on a dev-cache hit, a stale or missing trace, or a simulated cap without `--sim-cap`; writes `eval/runs/<UTC>/` with outputs, score.txt, score.json, traces, manifest.json; root `results.json` has only the 5 brief keys; `--sim-cap` writes `<ts>-sim-cap/` only; `--dry-run`). `scripts/bake_traces.py <run-dir>` copies traces to `agent/app/fixtures/baked/` after checking TraceRecord keys and the ticket schema; `main.load_fixtures` now also loads that folder. `pytest.ini` limits root pytest to `agent/tests` and `eval/tests` (the kit copy under `cache/kit` clashed on a test basename).
+- Security: `pip-audit` found 16 advisories (starlette 0.41.3 via fastapi 0.115.6, pytest 8.3.4); bumped `fastapi==0.166.0`, `pytest==9.2.0`, re-audit clean. `npm audit --omit=dev` in `web/`: 0. New: body size limit (413 over 256 KB on `/process`, 4 KB elsewhere, 411 for chunked), handover `by` must be a 1 to 80 character string (422).
+- Verified: 109 pytest pass (85 old, 8 harness, 16 security and baking), also in a clean venv with the bumped pins; `python eval/harness.py --dry-run` OK (60 threads). Temp venv deleted.
+- Not verified: a real harness run against live servers (needs the owner's Groq budget), docker image rebuild with the bumped pins, bake script on real traces.
+
 ## 2026-12-09 18:30 IST: S1b, S2 done; S3 run 1 on the tune split
 - S1b (254634a): multi-stage Dockerfile, `start.sh`, SPA serving, `render.yaml`, `docs/DEPLOYMENT.md`, `docs/ENVIRONMENT.md`. Verified by running compose and a single `docker run` container; `/admin/*` of the mock tools is not reachable from outside. Not done: the owner deploy; `render.yaml` not run on a real Render account.
 - S2 (65d4175): tiers, token bucket, 429 handling, dev cache, SIM cutoff; 85 tests pass. Tune run 1 (old prompt): intent_f1 0.735, field_accuracy 0.883, avg tokens 1104.5, 1.0 calls.
