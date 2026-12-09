@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLang } from "../lib/i18n";
 import { Icon } from "./Icon";
 
 type Theme = "light" | "dark";
@@ -10,6 +11,7 @@ function current(): Theme {
 }
 
 export function ThemeToggle() {
+  const { t } = useLang();
   const [theme, setTheme] = useState<Theme>(current);
 
   useEffect(() => {
@@ -35,7 +37,7 @@ export function ThemeToggle() {
   return (
     <button type="button" className="btn-quiet" onClick={flip}>
       <Icon name={theme === "dark" ? "sun" : "moon"} />
-      {theme === "dark" ? "Light theme" : "Dark theme"}
+      {theme === "dark" ? t("theme.light") : t("theme.dark")}
     </button>
   );
 }

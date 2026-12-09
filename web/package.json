@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "check:strings": "node scripts/check-strings.ts",
+    "build": "npm run check:strings && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

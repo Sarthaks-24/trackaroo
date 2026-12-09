@@ -1,18 +1,20 @@
 import type { TraceRecord } from "../types";
-import { ESCALATION, LEAD, slotText } from "./labels";
+import { translate, type T } from "./i18n";
+import { ESCALATION, LEAD, label, slotText } from "./labels";
+import type { StringId } from "./strings";
 
 export type Group = "now" | "waiting" | "done";
 export type Action = "manager" | "call" | "sales" | "confirm" | "done";
 
 export interface Progress {
-  done?: string;
+  done?: StringId;
   called?: boolean;
 }
 
-export const GROUPS: { id: Group; title: string; empty: string }[] = [
-  { id: "now", title: "Needs you now", empty: "Nothing needs you right now." },
-  { id: "waiting", title: "Waiting for customer", empty: "No one is being waited on." },
-  { id: "done", title: "Done", empty: "Nothing is done yet." },
+export const GROUPS: { id: Group; title: StringId; empty: StringId }[] = [
+  { id: "now", title: "group.now.title", empty: "group.now.empty" },
+  { id: "waiting", title: "group.waiting.title", empty: "group.waiting.empty" },
+  { id: "done", title: "group.done.title", empty: "group.done.empty" },
 ];
 
 export function actionFor(r: TraceRecord): Action {
@@ -39,49 +41,42 @@ export function byUrgency(a: TraceRecord, b: TraceRecord): number {
   return b.received_at.localeCompare(a.received_at);
 }
 
-export const BUTTON: Record<Action, string> = {
-  manager: "Hand to manager",
-  call: "Call customer to pick a slot",
-  sales: "Pass to sales",
-  confirm: "Mark as confirmed",
-  done: "Mark as done",
+export const BUTTON: Record<Action, StringId> = {
+  manager: "button.manager",
+  call: "button.call",
+  sales: "button.sales",
+  confirm: "button.confirm",
+  done: "button.done",
 };
 
-export const DONE_NOTE: Record<Action, string> = {
-  manager: "With the manager",
-  call: "Customer called",
-  sales: "Passed to sales",
-  confirm: "Confirmed",
-  done: "Marked as done",
+export const DONE_NOTE: Record<Action, StringId> = {
+  manager: "note.manager",
+  call: "note.call",
+  sales: "note.sales",
+  confirm: "note.confirm",
+  done: "note.done",
 };
 
-const WHY_MANAGER = {
-  legal_threat: "is talking about legal action",
-  safety_risk: "says the car is not safe to drive",
-  angry: "is very angry",
-  none: "needs a manager",
-} as const;
-
-export function sentenceFor(r: TraceRecord): string {
-  const t = r.ticket;
+export function sentenceFor(r: TraceRecord, t: T = (id, vars) => translate("en", id, vars)): string {
+  const tk = r.ticket;
   switch (actionFor(r)) {
     case "manager":
-      return `This customer ${WHY_MANAGER[t.escalation.reason]}. Hand the ticket to the manager now.`;
+      return t(`next.manager.${tk.escalation.reason}`);
     case "call":
-      return "The customer has not picked a slot yet. Call them and help them choose one.";
+      return t("next.call");
     case "sales":
-      return `${LEAD[t.sales_lead.interest]}. Pass this to the sales team.`;
+      return t("next.sales", { lead: label(t, LEAD[tk.sales_lead.interest]) });
     case "confirm": {
-      const s = t.requested_slot;
-      return `The slot is booked${s ? ` for ${slotText(s.date, s.window)}` : ""}. Let the customer know it is confirmed.`;
+      const s = tk.requested_slot;
+      return s ? t("next.confirmSlot", { slot: slotText(t, s.date, s.window) }) : t("next.confirm");
     }
     default:
-      return "Nothing more is needed. Mark this as done.";
+      return t("next.done");
   }
 }
 
-export function escalationLabel(r: TraceRecord): string {
-  return ESCALATION[r.ticket.escalation.reason];
+export function escalationLabel(r: TraceRecord, t: T): string {
+  return label(t, ESCALATION[r.ticket.escalation.reason]);
 }
 
 export interface FreeSlot {
@@ -90,13 +85,13 @@ export interface FreeSlot {
 }
 
 /** Slots the availability step reported as free, if the agent included them. */
-export function nearbySlots(r: TraceRecord): { asked: string; free: FreeSlot[] } | null {
+export function nearbySlots(r: TraceRecord, t: T): { asked: string; free: FreeSlot[] } | null {
   const step = r.steps.find((s) => s.name === "slot_availability");
   const d = step?.detail as { date?: string; window?: string | null; free?: FreeSlot[] } | undefined;
   if (!d || typeof d !== "object") {
     const q = r.ticket.requested_slot;
-    return q ? { asked: slotText(q.date, q.window), free: [] } : null;
+    return q ? { asked: slotText(t, q.date, q.window), free: [] } : null;
   }
-  const asked = slotText(d.date ?? r.ticket.requested_slot?.date, d.window ?? r.ticket.requested_slot?.window ?? null);
+  const asked = slotText(t, d.date ?? r.ticket.requested_slot?.date, d.window ?? r.ticket.requested_slot?.window ?? null);
   return { asked, free: Array.isArray(d.free) ? d.free : [] };
 }

@@ -1,4 +1,5 @@
 import type { Message, TraceRecord } from "../types";
+import { useLang, type T } from "../lib/i18n";
 import { CHANNEL, timeOfDay } from "../lib/labels";
 
 function segments(m: Message, r: TraceRecord) {
@@ -24,13 +25,14 @@ function segments(m: Message, r: TraceRecord) {
   return out;
 }
 
-function who(m: Message) {
-  if (m.sender === "customer") return "Customer";
-  if (m.sender === "forwarded") return "Forwarded by the customer";
-  return "Dealership";
+function who(m: Message, t: T) {
+  if (m.sender === "customer") return t("sender.customer");
+  if (m.sender === "forwarded") return t("sender.forwarded");
+  return t("sender.dealer");
 }
 
 export function Conversation({ record }: { record: TraceRecord }) {
+  const { t } = useLang();
   return (
     <ol className="m-0 flex list-none flex-col gap-4 p-0">
       {record.thread.messages.map((m) => {
@@ -38,7 +40,7 @@ export function Conversation({ record }: { record: TraceRecord }) {
         return (
           <li key={m.id} className={`flex flex-col ${mine ? "items-end" : "items-start"}`}>
             <p className="m-0 mb-1 text-base text-ink-2">
-              {who(m)}, {CHANNEL[m.channel] ?? m.channel}, {timeOfDay(m.ts)}
+              {who(m, t)}, {CHANNEL[m.channel] ?? m.channel}, {timeOfDay(m.ts)}
             </p>
             <p
               lang={/[ऀ-ॿ]/.test(m.text) ? "hi" : undefined}

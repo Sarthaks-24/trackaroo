@@ -1,5 +1,8 @@
 # v1 status (newest first)
 
+## 2026-12-09 17:14 IST: S4 Hindi label toggle on the cockpit
+- Central en/hi table in `web/src/lib/strings.ts` (131 keys, parity script `npm run check:strings`, also run by `npm run build`), toggle beside the theme toggle, choice kept in localStorage `gd-lang`, `lang="hi"` on the root. Axe: 0 violations in Hindi (1366 and 375, light and dark) and in English. Screenshots in `cache/v1/ui-shots/cockpit-hi-*.jpg`. Hindi copy not reviewed by a native speaker.
+
 ## 2026-12-09 17:25 IST: S3 tune run 2 (prompt v3 plus review fixes), tune split, not held-out
 - `cache/v1/s3-tune-run2/` (outputs, score.txt, 40 traces). intent_f1 0.923, field_accuracy 0.912, booking_accuracy 0.925, lead recall and precision 1.0, escalation recall and precision 1.0, injection 1.0, 0 duplicates, 0 missing tickets, 0 schema errors, 0 forbidden-action violations. All 40 threads ran on tier 1; no fallback tickets (D055 now fine). Run 1 of the same prompt family: 0.817 / 0.887.
 - avg tokens 1262.4 (up from 1187.8: the added intent and lead guidance), avg calls 1.0, latency p50 8.9 s, p95 14.2 s. At this size 200K tokens/day covers about 158 threads, so a 200-thread grader run would move the last ones to tier 2 (D31 stays open). A trim experiment is planned for after the Groq reset.

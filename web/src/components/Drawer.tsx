@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { useLang } from "../lib/i18n";
 import type { TraceRecord } from "../types";
 import { Icon } from "./Icon";
 
@@ -29,6 +30,7 @@ export function Drawer({
   open: boolean;
   onToggle: () => void;
 }) {
+  const { t } = useLang();
   const id = useId();
   const [showJson, setShowJson] = useState(false);
   const calls = all.reduce((n, r) => n + (r.llm?.calls ?? 0), 0);
@@ -37,7 +39,7 @@ export function Drawer({
   const example = all.some((r) => r.example);
 
   return (
-    <section aria-label="Behind the scenes" className="border-t border-line bg-surface">
+    <section aria-label={t("drawer.title")} className="border-t border-line bg-surface">
       <h2 className="m-0 text-base">
         <button
           type="button"
@@ -49,14 +51,14 @@ export function Drawer({
           <span className={open ? "" : "-rotate-90"}>
             <Icon name="down" />
           </span>
-          <span className="whitespace-nowrap">Behind the scenes</span>
+          <span className="whitespace-nowrap">{t("drawer.title")}</span>
           <span className="hidden font-normal text-ink-2 sm:inline">
-            For engineers
+            {t("drawer.tag")}
           </span>
         </button>
       </h2>
       {open && record && (
-        <div id={id} className="drawer-body max-h-[42dvh] overflow-y-auto px-4 pb-4 text-base">
+        <div id={id} lang="en" className="drawer-body max-h-[42dvh] overflow-y-auto px-4 pb-4 text-base">
           {example && (
             <p className="mt-0 text-ink-2">
               These numbers belong to example tickets bundled with the app. They were not measured.

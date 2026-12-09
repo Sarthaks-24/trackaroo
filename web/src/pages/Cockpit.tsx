@@ -3,19 +3,34 @@ import { PRODUCT_NAME } from "../brand";
 import { Conversation } from "../components/Conversation";
 import { Drawer } from "../components/Drawer";
 import { Icon } from "../components/Icon";
+import { LangToggle } from "../components/LangToggle";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { TicketSummary } from "../components/TicketSummary";
 import { ApiError, handOver, loadAll, runSample, type Loaded } from "../lib/api";
 import { findingLabel, customerPhone } from "../lib/findings";
+import { LangProvider, useLang, type Vars } from "../lib/i18n";
 import { INTENT, URGENCY, dayAndTime, ticketNumber, timeOfDay } from "../lib/labels";
 import { Link } from "../lib/nav";
 import {
   BUTTON, DONE_NOTE, GROUPS, actionFor, byUrgency, escalationLabel, groupFor, nearbySlots, sentenceFor,
   type Group, type Progress,
 } from "../lib/triage";
+import type { StringId } from "../lib/strings";
 import type { TraceRecord } from "../types";
 
+// A status line is kept as an id so it follows the language switch; server text is shown as sent.
+type Notice = { id: StringId; vars?: Vars; note?: StringId } | { text: string } | null;
+
 export default function Cockpit() {
+  return (
+    <LangProvider>
+      <CockpitScreen />
+    </LangProvider>
+  );
+}
+
+function CockpitScreen() {
+  const { t } = useLang();
   const [data, setData] = useState<Loaded | null>(null);
   const [records, setRecords] = useState<TraceRecord[]>([]);
   const [progress, setProgress] = useState<Record<string, Progress>>({});
@@ -23,8 +38,13 @@ export default function Cockpit() {
   const [showDetail, setShowDetail] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
-  const [message, setMessage] = useState("");
+  const [notice, setMessage] = useState<Notice>(null);
+  const message = notice ? ("text" in notice ? notice.text : t(notice.id, notice.note ? { ...notice.vars, note: t(notice.note) } : notice.vars)) : "";
   const menu = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    document.title = `${t("page.title")} - ${PRODUCT_NAME}`;
+  }, [t]);
 
   useEffect(() => {
     loadAll().then((d) => {
@@ -46,7 +66,7 @@ export default function Cockpit() {
   const choose = useCallback((id: string) => {
     setSelected(id);
     setShowDetail(true);
-    setMessage("");
+    setMessage(null);
   }, []);
 
   const step = useCallback(
@@ -69,9 +89,9 @@ export default function Cockpit() {
       try {
         const handover = await handOver(current, live);
         setRecords((rs) => rs.map((r) => (r.thread_id === id ? { ...r, handover } : r)));
-        setMessage(`Ticket ${ticketNumber(id)} is now with the manager.`);
+        setMessage({ id: "msg.handover", vars: { n: ticketNumber(id) } });
       } catch {
-        setMessage("The manager could not be reached. Nothing changed. Try again.");
+        setMessage({ id: "msg.handoverFail" });
       } finally {
         setBusy(null);
       }
@@ -79,32 +99,32 @@ export default function Cockpit() {
     }
     if (act === "call" && !p?.called) {
       setProgress((s) => ({ ...s, [id]: { ...s[id], called: true } }));
-      setMessage("Noted that you called the customer.");
+      setMessage({ id: "msg.called" });
       return;
     }
-    const note = act === "call" ? "Marked as done" : DONE_NOTE[act];
+    const note = act === "call" ? DONE_NOTE.done : DONE_NOTE[act];
     setProgress((s) => ({ ...s, [id]: { ...s[id], done: note } }));
-    setMessage(`${note}. Ticket ${ticketNumber(id)} moved to Done.`);
+    setMessage({ id: "msg.moved", note, vars: { n: ticketNumber(id) } });
   }, [current, busy, progress, live]);
 
   const undo = () => {
     if (!current) return;
     setProgress((s) => ({ ...s, [current.thread_id]: {} }));
-    setMessage("Moved back to your list.");
+    setMessage({ id: "msg.undo" });
   };
 
   const loadSample = async (id: string) => {
     menu.current?.hidePopover?.();
     setBusy("sample");
-    setMessage("Reading the sample message.");
+    setMessage({ id: "msg.reading" });
     try {
       const rec = await runSample(id, live);
       setRecords((rs) => [...rs.filter((r) => r.thread_id !== rec.thread_id), rec]);
       setProgress((s) => ({ ...s, [rec.thread_id]: {} }));
       choose(rec.thread_id);
-      setMessage(`Sample ready: Ticket ${ticketNumber(rec.thread_id)}.`);
+      setMessage({ id: "msg.ready", vars: { n: ticketNumber(rec.thread_id) } });
     } catch (e) {
-      setMessage((e instanceof ApiError && e.friendly) || "The sample could not be loaded. Try another one.");
+      setMessage(e instanceof ApiError && e.friendly ? { text: e.friendly } : { id: "msg.sampleFail" });
     } finally {
       setBusy(null);
     }
@@ -128,13 +148,9 @@ export default function Cockpit() {
   const p = current ? progress[current.thread_id] : undefined;
   const isDone = current ? groupFor(current, p) === "done" : false;
   const called = act === "call" && p?.called;
-  const buttonText = called ? BUTTON.done : BUTTON[act];
-  const sentence = current
-    ? called
-      ? "You called the customer. Mark this as done once they have picked a slot."
-      : sentenceFor(current)
-    : "";
-  const slots = current && act === "call" ? nearbySlots(current) : null;
+  const buttonText = t(called ? BUTTON.done : BUTTON[act]);
+  const sentence = current ? (called ? t("todo.called") : sentenceFor(current, t)) : "";
+  const slots = current && act === "call" ? nearbySlots(current, t) : null;
   const evidence = current
     ? current.evidence.filter((e, i, all) => all.findIndex((x) => x.text === e.text && x.field === e.field) === i)
     : [];
@@ -142,27 +158,29 @@ export default function Cockpit() {
   return (
     <div className="flex h-dvh flex-col">
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-surface px-4 py-2">
+        <h1 className="sr-only">{t("page.title")}</h1>
         <Link href="/" className="flex items-center gap-2 font-display text-xl font-extrabold text-ink no-underline [font-stretch:75%]">
           <span className="grid size-8 place-items-center rounded-s bg-accent text-on-accent">
             <Icon name="car" />
           </span>
-          {PRODUCT_NAME}
+          <span lang="en">{PRODUCT_NAME}</span>
         </Link>
-        {data && !live && <p className="m-0 text-ink-2">Showing example tickets</p>}
+        {data && !live && <p className="m-0 text-ink-2">{t("header.example")}</p>}
         <p role="status" className="m-0 min-w-0 basis-full text-ink-2 md:flex-1 md:basis-0">
           {message}
         </p>
         <div className="ml-auto flex flex-wrap gap-2">
           <button type="button" className="btn-quiet" popoverTarget="samples" disabled={busy === "sample"}>
             <Icon name="sample" />
-            Load a sample
+            {t("samples.open")}
           </button>
           <ThemeToggle />
+          <LangToggle />
         </div>
       </header>
 
-      <div id="samples" popover="auto" ref={menu} aria-label="Sample messages">
-        <p className="m-0 px-3 py-2 font-semibold">Pick a sample message to read</p>
+      <div id="samples" popover="auto" ref={menu} aria-label={t("samples.aria")}>
+        <p className="m-0 px-3 py-2 font-semibold">{t("samples.title")}</p>
         <ul className="m-0 flex max-h-[28rem] list-none flex-col gap-1 overflow-y-auto p-0">
           {(data?.samples ?? []).map((s) => (
             <li key={s.id}>
@@ -172,7 +190,7 @@ export default function Cockpit() {
                 lang={/[ऀ-ॿ]/.test(s.preview) ? "hi" : undefined}
                 className="min-h-12 w-full rounded-s border-0 bg-transparent px-3 py-2 text-left hover:bg-surface-2"
               >
-                <span className="line-clamp-2">{s.preview || `Sample ${s.id}`}</span>
+                <span className="line-clamp-2">{s.preview || t("samples.fallback", { id: s.id })}</span>
               </button>
             </li>
           ))}
@@ -181,22 +199,22 @@ export default function Cockpit() {
 
       <main className="min-h-0 flex-1 overflow-y-auto lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:overflow-hidden xl:grid-cols-[20rem_minmax(0,1fr)_23rem]">
         <nav
-          aria-label="Tickets"
+          aria-label={t("tickets.aria")}
           className={`flex-col border-line bg-surface lg:flex lg:overflow-y-auto lg:border-r ${showDetail ? "hidden" : "flex"}`}
         >
-          {!data && <p className="p-4">Loading your tickets.</p>}
+          {!data && <p className="p-4">{t("tickets.loading")}</p>}
           {GROUPS.map((g) => (
             <section key={g.id} aria-labelledby={`g-${g.id}`} className="border-b border-line px-2 py-3">
               <h2 id={`g-${g.id}`} className="m-0 px-2 pb-2 text-xl font-bold [font-stretch:80%]">
-                {g.title} <span className="font-normal text-ink-2">{grouped[g.id].length}</span>
+                {t(g.title)} <span className="font-normal text-ink-2">{grouped[g.id].length}</span>
               </h2>
               {grouped[g.id].length === 0 ? (
-                <p className="m-0 px-2 text-ink-2">{g.empty}</p>
+                <p className="m-0 px-2 text-ink-2">{t(g.empty)}</p>
               ) : (
                 <ul className="m-0 flex list-none flex-col gap-1 p-0">
                   {grouped[g.id].map((r) => {
                     const on = r.thread_id === current?.thread_id;
-                    const esc = escalationLabel(r);
+                    const esc = escalationLabel(r, t);
                     return (
                       <li key={r.thread_id}>
                         <button
@@ -208,14 +226,14 @@ export default function Cockpit() {
                           }`}
                         >
                           <span className="flex items-baseline justify-between gap-2">
-                            <span className="font-semibold">{INTENT[r.ticket.intent]}</span>
-                            <span className="text-ink-2">{URGENCY[r.ticket.urgency]}</span>
+                            <span className="font-semibold">{t(INTENT[r.ticket.intent])}</span>
+                            <span className="text-ink-2">{t(URGENCY[r.ticket.urgency])}</span>
                           </span>
                           <span className="flex flex-wrap items-baseline gap-x-2 text-ink-2">
-                            <span>Ticket {ticketNumber(r.thread_id)}</span>
+                            <span>{t("ticket.label", { n: ticketNumber(r.thread_id) })}</span>
                             <span>{timeOfDay(r.received_at)}</span>
                             {g.id === "done" ? (
-                              <span className="text-ok">{r.handover ? "With the manager" : progress[r.thread_id]?.done}</span>
+                              <span className="text-ok">{r.handover ? t("note.manager") : t(progress[r.thread_id]?.done ?? "note.done")}</span>
                             ) : (
                               esc && <span className="font-semibold text-danger">{esc}</span>
                             )}
@@ -229,40 +247,44 @@ export default function Cockpit() {
             </section>
           ))}
           <p className="m-0 hidden p-4 text-ink-2 lg:block">
-            Keys: J and K change ticket, M does the main step, S loads a sample, B opens Behind the scenes.
+            {t("tickets.keys")}
           </p>
         </nav>
 
         {current ? (
           <div className={`lg:block lg:overflow-y-auto xl:contents ${showDetail ? "" : "hidden lg:block xl:contents"}`}>
-            <section aria-label="Conversation" tabIndex={0} className="p-4 lg:p-6 xl:overflow-y-auto">
+            <section aria-label={t("conversation.aria")} tabIndex={0} className="p-4 lg:p-6 xl:overflow-y-auto">
               <button type="button" className="btn-quiet mb-4 lg:hidden" onClick={() => setShowDetail(false)}>
                 <Icon name="back" />
-                Back to the list
+                {t("ticket.back")}
               </button>
               <h2 className="mb-1 mt-0 text-2xl font-bold [font-stretch:80%]">
-                <span className="whitespace-nowrap">Ticket {ticketNumber(current.thread_id)}</span>: {INTENT[current.ticket.intent]}
+                <span className="whitespace-nowrap">{t("ticket.label", { n: ticketNumber(current.thread_id) })}</span>: {t(INTENT[current.ticket.intent])}
               </h2>
               <p className="mb-5 mt-0 text-ink-2">
-                Received {dayAndTime(current.received_at)} from {customerPhone(current) ?? "an unknown number"}.
-                Highlighted words are what the system used.
+                {t("ticket.received", {
+                  when: dayAndTime(current.received_at),
+                  phone: customerPhone(current) ?? t("ticket.unknownPhone"),
+                })}
               </p>
               <Conversation record={current} />
             </section>
 
-            <aside aria-label="Ticket" className="border-t border-line bg-surface p-4 lg:p-6 xl:overflow-y-auto xl:border-l xl:border-t-0">
+            <aside aria-label={t("ticketPane.aria")} className="border-t border-line bg-surface p-4 lg:p-6 xl:overflow-y-auto xl:border-l xl:border-t-0">
               <section aria-labelledby="todo" className="rounded-m border-2 border-ink p-4">
                 <h2 id="todo" className="mb-2 mt-0 text-xl font-bold [font-stretch:80%]">
-                  {isDone ? "Status" : "What to do"}
+                  {isDone ? t("todo.status") : t("todo.heading")}
                 </h2>
                 {isDone ? (
                   <>
                     <p className="mt-0 text-lg font-semibold text-ok">
-                      {current.handover ? `With the manager since ${timeOfDay(current.handover.at)}.` : `${p?.done}.`}
+                      {current.handover
+                        ? t("todo.withManagerSince", { time: timeOfDay(current.handover.at) })
+                        : t("todo.note", { note: t(p?.done ?? "note.done") })}
                     </p>
                     {!current.handover && (
                       <button type="button" className="btn-quiet" onClick={undo}>
-                        Move back to my list
+                        {t("todo.moveBack")}
                       </button>
                     )}
                   </>
@@ -273,15 +295,15 @@ export default function Cockpit() {
                       <>
                         {customerPhone(current) && (
                           <p className="mt-0">
-                            Phone: <a className="font-semibold" href={`tel:${customerPhone(current)}`}>{customerPhone(current)}</a>
+                            {t("todo.phone")} <a className="font-semibold" href={`tel:${customerPhone(current)}`}>{customerPhone(current)}</a>
                           </p>
                         )}
                         {slots && (
                           <div className="mb-3">
-                            <p className="m-0">They asked for: <strong>{slots.asked}</strong></p>
+                            <p className="m-0">{t("todo.asked")} <strong>{slots.asked}</strong></p>
                             {slots.free.length > 0 && (
                               <>
-                                <p className="mb-1 mt-2">Free slots nearby:</p>
+                                <p className="mb-1 mt-2">{t("todo.free")}</p>
                                 <ul className="m-0 pl-6">
                                   {slots.free.map((f) => (
                                     <li key={f.date + f.window}>{dayLabel(f.date, f.window)}</li>
@@ -301,13 +323,13 @@ export default function Cockpit() {
                 )}
               </section>
 
-              <h2 className="mb-2 mt-6 text-xl font-bold [font-stretch:80%]">About this ticket</h2>
+              <h2 className="mb-2 mt-6 text-xl font-bold [font-stretch:80%]">{t("about.heading")}</h2>
               <TicketSummary record={current} />
 
-              <h2 className="mb-2 mt-6 text-xl font-bold [font-stretch:80%]">Why we think so</h2>
-              <p className="mb-2 mt-0 font-semibold">The customer said:</p>
+              <h2 className="mb-2 mt-6 text-xl font-bold [font-stretch:80%]">{t("why.heading")}</h2>
+              <p className="mb-2 mt-0 font-semibold">{t("why.said")}</p>
               {evidence.length === 0 ? (
-                <p className="m-0 text-ink-2">No single phrase stood out for this ticket.</p>
+                <p className="m-0 text-ink-2">{t("why.none")}</p>
               ) : (
                 <ul className="m-0 flex list-none flex-col gap-3 p-0">
                   {evidence.map((e) => (
@@ -315,7 +337,7 @@ export default function Cockpit() {
                       <q lang={/[ऀ-ॿ]/.test(e.text) ? "hi" : undefined}>
                         <mark className="finding">{e.text}</mark>
                       </q>
-                      <span className="block text-ink-2">{findingLabel(current, e)}</span>
+                      <span className="block text-ink-2">{findingLabel(current, e, t)}</span>
                     </li>
                   ))}
                 </ul>
@@ -323,7 +345,7 @@ export default function Cockpit() {
             </aside>
           </div>
         ) : (
-          data && <p className="p-6 lg:col-span-2">Pick a sample to start. Use Load a sample at the top.</p>
+          data && <p className="p-6 lg:col-span-2">{t("tickets.empty")}</p>
         )}
       </main>
 

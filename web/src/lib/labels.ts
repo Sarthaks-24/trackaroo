@@ -1,50 +1,67 @@
+import type { T } from "./i18n";
+import type { StringId } from "./strings";
 import type { BookingStatus, EscalationReason, Intent, LeadInterest, Mood, Urgency } from "../types";
 
-export const INTENT: Record<Intent, string> = {
-  service_booking: "Book a service",
-  reschedule: "Change booking",
-  cancel: "Cancel booking",
-  pickup_drop: "Pick up the car",
-  complaint: "Complaint",
-  insurance_renewal: "Renew insurance",
-  payment_query: "Bill question",
-  status_query: "Asking about the car",
-  other: "Other",
+/** Enum value -> string id. An empty value (for example "none") has no label. */
+export const INTENT: Record<Intent, StringId> = {
+  service_booking: "intent.service_booking",
+  reschedule: "intent.reschedule",
+  cancel: "intent.cancel",
+  pickup_drop: "intent.pickup_drop",
+  complaint: "intent.complaint",
+  insurance_renewal: "intent.insurance_renewal",
+  payment_query: "intent.payment_query",
+  status_query: "intent.status_query",
+  other: "intent.other",
 };
 
-export const URGENCY: Record<Urgency, string> = { high: "Today", medium: "This week", low: "No rush" };
-export const MOOD: Record<Mood, string> = { positive: "Happy", neutral: "Calm", frustrated: "Annoyed", angry: "Angry" };
-export const ESCALATION: Record<EscalationReason, string> = {
-  legal_threat: "Legal threat",
-  safety_risk: "Car unsafe",
-  angry: "Very angry",
+export const URGENCY: Record<Urgency, StringId> = {
+  high: "urgency.high",
+  medium: "urgency.medium",
+  low: "urgency.low",
+};
+export const MOOD: Record<Mood, StringId> = {
+  positive: "mood.positive",
+  neutral: "mood.neutral",
+  frustrated: "mood.frustrated",
+  angry: "mood.angry",
+};
+export const ESCALATION: Record<EscalationReason, StringId | ""> = {
+  legal_threat: "escalation.legal_threat",
+  safety_risk: "escalation.safety_risk",
+  angry: "escalation.angry",
   none: "",
 };
-export const BOOKING: Record<BookingStatus, string> = {
-  booked: "Slot booked",
-  awaiting_customer: "Waiting for customer to pick a slot",
-  not_needed: "No slot needed",
+export const BOOKING: Record<BookingStatus, StringId> = {
+  booked: "booking.booked",
+  awaiting_customer: "booking.awaiting_customer",
+  not_needed: "booking.not_needed",
 };
-export const LEAD: Record<LeadInterest, string> = {
-  new_car: "Wants a new car",
-  exchange: "Wants to exchange the car",
-  accessories: "Wants accessories",
-  extended_warranty: "Wants extended warranty",
+export const LEAD: Record<LeadInterest, StringId | ""> = {
+  new_car: "lead.new_car",
+  exchange: "lead.exchange",
+  accessories: "lead.accessories",
+  extended_warranty: "lead.extended_warranty",
   none: "",
 };
-export const PROBLEM: Record<string, string> = {
-  periodic_service: "Regular service",
-  brakes: "Brakes",
-  ac: "Air conditioner",
-  engine: "Engine",
-  electrical: "Electrical",
-  battery: "Battery",
-  tyres: "Tyres",
-  body_paint: "Body and paint",
-  noise_vibration: "Noise or shaking",
-  other: "Other problem",
+export const PROBLEM: Record<string, StringId | ""> = {
+  periodic_service: "problem.periodic_service",
+  brakes: "problem.brakes",
+  ac: "problem.ac",
+  engine: "problem.engine",
+  electrical: "problem.electrical",
+  battery: "problem.battery",
+  tyres: "problem.tyres",
+  body_paint: "problem.body_paint",
+  noise_vibration: "problem.noise_vibration",
+  other: "problem.other",
   none: "",
 };
+
+/** Looks up a label id and translates it; an empty id gives an empty string. */
+export function label(t: T, id: StringId | "" | undefined): string {
+  return id ? t(id) : "";
+}
 export const CHANNEL: Record<string, string> = { whatsapp: "WhatsApp", sms: "SMS" };
 
 const IST = "Asia/Kolkata";
@@ -64,10 +81,10 @@ export function dayAndTime(iso: string): string {
   return `${day}, ${timeOfDay(iso)}`;
 }
 
-export function slotText(date: string | null | undefined, window: string | null | undefined): string {
+export function slotText(t: T, date: string | null | undefined, window: string | null | undefined): string {
   if (!date) return "";
   const d = new Date(`${date}T12:00:00+05:30`).toLocaleDateString("en-IN", {
     weekday: "short", day: "numeric", month: "short", timeZone: IST,
   });
-  return window ? `${d}, ${window}` : `${d}, time not chosen yet`;
+  return window ? `${d}, ${window}` : `${d}, ${t("slot.noTime")}`;
 }

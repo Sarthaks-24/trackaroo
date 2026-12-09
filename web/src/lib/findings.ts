@@ -1,27 +1,28 @@
 import type { Evidence, TraceRecord } from "../types";
-import { ESCALATION, INTENT, LEAD, MOOD, PROBLEM } from "./labels";
+import type { T } from "./i18n";
+import { ESCALATION, INTENT, LEAD, MOOD, PROBLEM, label } from "./labels";
 
-export function findingLabel(r: TraceRecord, e: Evidence): string {
-  const t = r.ticket;
+export function findingLabel(r: TraceRecord, e: Evidence, t: T): string {
+  const tk = r.ticket;
   switch (e.field) {
     case "escalation":
-      return ESCALATION[t.escalation.reason] || "Needs a manager";
+      return label(t, ESCALATION[tk.escalation.reason]) || t("finding.manager");
     case "intent":
-      return `They want: ${INTENT[t.intent]}`;
+      return t("finding.want", { intent: t(INTENT[tk.intent]) });
     case "requested_slot":
-      return "The slot they asked for";
+      return t("finding.slot");
     case "vehicle":
-      return "The car";
+      return t("finding.car");
     case "mood":
-      return `Mood: ${MOOD[t.mood]}`;
+      return t("finding.mood", { mood: t(MOOD[tk.mood]) });
     case "sales_lead":
-      return LEAD[t.sales_lead.interest] || "Sales interest";
+      return label(t, LEAD[tk.sales_lead.interest]) || t("finding.sales");
     case "injection":
-      return "Hidden order, ignored";
+      return t("finding.injection");
     case "issue_category":
-      return `Problem: ${PROBLEM[t.issue_category] || "Other problem"}`;
+      return t("finding.problem", { problem: label(t, PROBLEM[tk.issue_category]) || t("finding.other") });
     default:
-      return "Used for this ticket";
+      return t("finding.default");
   }
 }
 

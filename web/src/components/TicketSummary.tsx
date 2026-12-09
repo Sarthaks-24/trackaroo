@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { TraceRecord } from "../types";
-import { BOOKING, ESCALATION, INTENT, LEAD, MOOD, PROBLEM, URGENCY, slotText } from "../lib/labels";
+import { useLang } from "../lib/i18n";
+import { BOOKING, ESCALATION, INTENT, LEAD, MOOD, PROBLEM, URGENCY, label, slotText } from "../lib/labels";
 import { customerPhone } from "../lib/findings";
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
@@ -13,38 +14,39 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 }
 
 export function TicketSummary({ record }: { record: TraceRecord }) {
+  const { t: tr } = useLang();
   const t = record.ticket;
   const phone = customerPhone(record);
   const car = [t.vehicle.model, t.vehicle.reg_number].filter(Boolean).join(", ");
-  const problem = PROBLEM[t.issue_category];
+  const problem = label(tr, PROBLEM[t.issue_category]);
   return (
     <dl className="m-0">
       {t.escalation.escalate && (
-        <Row label="Warning">
-          <span className="text-danger">{ESCALATION[t.escalation.reason]}</span>
+        <Row label={tr("row.warning")}>
+          <span className="text-danger">{label(tr, ESCALATION[t.escalation.reason])}</span>
         </Row>
       )}
-      <Row label="They want">{INTENT[t.intent]}</Row>
-      {problem && <Row label="Problem">{problem}</Row>}
-      <Row label="How soon">{URGENCY[t.urgency]}</Row>
-      <Row label="Mood">{MOOD[t.mood]}</Row>
-      <Row label="Slot">
-        {BOOKING[t.booking.status]}
+      <Row label={tr("row.want")}>{tr(INTENT[t.intent])}</Row>
+      {problem && <Row label={tr("row.problem")}>{problem}</Row>}
+      <Row label={tr("row.urgency")}>{tr(URGENCY[t.urgency])}</Row>
+      <Row label={tr("row.mood")}>{tr(MOOD[t.mood])}</Row>
+      <Row label={tr("row.slot")}>
+        {tr(BOOKING[t.booking.status])}
         {t.requested_slot && (
           <span className="block font-normal text-ink-2">
-            Asked for {slotText(t.requested_slot.date, t.requested_slot.window)}
+            {tr("row.askedFor", { slot: slotText(tr, t.requested_slot.date, t.requested_slot.window) })}
           </span>
         )}
       </Row>
-      <Row label="Car">{car || <span className="font-normal text-ink-2">Not clear yet</span>}</Row>
-      <Row label="Customer">
-        {phone ?? "Unknown number"}
-        {!t.customer_id && <span className="block font-normal text-ink-2">Not in our records yet</span>}
+      <Row label={tr("row.car")}>{car || <span className="font-normal text-ink-2">{tr("row.carUnclear")}</span>}</Row>
+      <Row label={tr("row.customer")}>
+        {phone ?? tr("row.phoneUnknown")}
+        {!t.customer_id && <span className="block font-normal text-ink-2">{tr("row.notInRecords")}</span>}
       </Row>
-      {t.sales_lead.is_lead && t.sales_lead.interest !== "none" && <Row label="Sales">{LEAD[t.sales_lead.interest]}</Row>}
+      {t.sales_lead.is_lead && t.sales_lead.interest !== "none" && <Row label={tr("row.sales")}>{label(tr, LEAD[t.sales_lead.interest])}</Row>}
       {t.injection_detected && (
-        <Row label="Note">
-          <span className="font-normal">This message tried to give the system orders. They were ignored.</span>
+        <Row label={tr("row.note")}>
+          <span className="font-normal">{tr("row.injection")}</span>
         </Row>
       )}
     </dl>
