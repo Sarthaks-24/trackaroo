@@ -8,6 +8,7 @@ MIN_LLM_BUDGET_S = 40.0
 CALL_TIMEOUT_S = 25.0
 MIN_CALL_S = 5.0
 RETRY_AFTER_MAX_S = 10.0
+COOLDOWN_MAX_S = 180.0
 SERVER_RETRY_PAUSE_S = 1.0
 REPAIR = "That was not a valid JSON object. Reply again with only the JSON object, no other text."
 
@@ -63,12 +64,16 @@ class _Run:
                     raise llm.Unavailable("no thread budget left")
                 if tier == 1 and what == "extract" and not retried and _sim_cap_hit():
                     raise llm.RateLimited(3600, True, "simulated daily cap")
-                res = await llm.call_llm(prompt, model, min(CALL_TIMEOUT_S, left), messages, left)
+                call_s = min(CALL_TIMEOUT_S, left)
+                res = await llm.call_llm(prompt, model, call_s, messages, left - call_s)
             except llm.RateLimited as e:
                 self.log(started, "429", f"tier {tier} {model} {what}: retry-after {e.retry_after:g}s"
                          + (", daily cap" if e.daily else ""))
-                if e.daily or e.retry_after > RETRY_AFTER_MAX_S:
+                if e.daily:
                     llm.mark_exhausted(model)
+                    raise
+                if e.retry_after > RETRY_AFTER_MAX_S:
+                    llm.mark_exhausted(model, min(e.retry_after, COOLDOWN_MAX_S))
                     raise
                 pause = e.retry_after
             except llm.Unavailable as e:
@@ -105,7 +110,7 @@ async def run(thread: dict, customer: dict | None, remaining_s: float):
         for tier, model in ((1, os.environ["LLM_MODEL"]), (2, os.getenv("LLM_FALLBACK_MODEL", "openai/gpt-oss-20b"))):
             if llm.is_exhausted(model):
                 now = time.monotonic()
-                r.log(now, "skipped", f"tier {tier} {model}: daily cap reached, skipped until 00:00 UTC")
+                r.log(now, "skipped", f"tier {tier} {model}: rate limited, skipped until {llm._exhausted[model]:%H:%M:%S} UTC")
                 continue
             reply = await r.try_model(model, tier, prompt)
             if reply is not None:

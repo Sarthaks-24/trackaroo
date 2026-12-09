@@ -107,7 +107,10 @@ class Bucket:
         if self._loop is not loop:
             self._lock, self._loop = asyncio.Lock(), loop
         n = min(n, self.capacity)
+        queued_at = _clock()
         async with self._lock:
+            if max_wait is not None:
+                max_wait -= _clock() - queued_at
             self._refill()
             wait = max(0.0, (n - self.level) / self.rate)
             if max_wait is not None and wait > max_wait:
@@ -134,9 +137,12 @@ def _utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def mark_exhausted(model: str) -> None:
-    """Skip this model until 00:00 UTC, when the daily Groq cap resets."""
-    _exhausted[model] = (_utcnow() + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+def mark_exhausted(model: str, seconds: float | None = None) -> None:
+    """Skip this model for `seconds`, or until 00:00 UTC (the daily Groq cap reset) when none is given."""
+    if seconds is not None:
+        _exhausted[model] = _utcnow() + timedelta(seconds=seconds)
+    else:
+        _exhausted[model] = (_utcnow() + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
 
 
 def is_exhausted(model: str) -> bool:
@@ -178,6 +184,21 @@ def _retry_after(r: httpx.Response, message: str) -> float:
     return 60.0
 
 
+def _tokens(v) -> int:
+    return v if type(v) is int and v >= 0 else 0
+
+
+def _result(parsed: dict | None, raw: str, usage: dict, latency_ms: int) -> dict:
+    details = usage.get("completion_tokens_details")
+    return {
+        "parsed": parsed, "raw": raw, "billed": True,
+        "prompt_tokens": _tokens(usage.get("prompt_tokens")),
+        "completion_tokens": _tokens(usage.get("completion_tokens")),
+        "reasoning_tokens": _tokens(details.get("reasoning_tokens")) if isinstance(details, dict) else 0,
+        "latency_ms": latency_ms, "cached": False,
+    }
+
+
 def _cache_path(model: str, prompt: str) -> Path:
     key = hashlib.sha256(f"{model}|{reasoning_effort(model)}|{prompt}".encode()).hexdigest()
     return Path(os.getenv("LLM_CACHE_DIR", ".llm-cache")) / f"{key}.json"
@@ -213,6 +234,9 @@ async def call_llm(prompt: str, model: str, timeout: float = 30.0, messages: lis
         data = r.json()
     except ValueError:
         data = {}
+    if not isinstance(data, dict):
+        data = {}
+    usage = data.get("usage") if isinstance(data.get("usage"), dict) else {}
     err = data.get("error") if isinstance(data.get("error"), dict) else {}
     message = str(err.get("message", ""))
     if r.status_code == 429:
@@ -221,19 +245,16 @@ async def call_llm(prompt: str, model: str, timeout: float = 30.0, messages: lis
         raise Unavailable(f"http {r.status_code}")
     if r.status_code == 400 and err.get("code") == "json_validate_failed":
         raw = str(err.get("failed_generation") or "")
-        return {"parsed": parse_json(raw), "raw": raw, "billed": False, "prompt_tokens": 0, "completion_tokens": 0,
-                "reasoning_tokens": 0, "latency_ms": latency_ms, "cached": False}
+        out = _result(parse_json(raw), raw, usage, latency_ms)
+        b.settle(est, out["prompt_tokens"] + out["completion_tokens"])
+        return out
     if r.status_code >= 400:
         raise Rejected(f"http {r.status_code}: {message[:160]}")
-    usage = data.get("usage") or {}
-    content = data["choices"][0]["message"].get("content") or ""
-    out = {
-        "parsed": parse_json(content), "raw": content, "billed": True,
-        "prompt_tokens": usage.get("prompt_tokens", 0),
-        "completion_tokens": usage.get("completion_tokens", 0),
-        "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0),
-        "latency_ms": latency_ms, "cached": False,
-    }
+    try:
+        content = data["choices"][0]["message"].get("content") or ""
+    except (KeyError, IndexError, TypeError, AttributeError):
+        raise Unavailable("malformed reply") from None
+    out = _result(parse_json(content), content, usage, latency_ms)
     b.settle(est, out["prompt_tokens"] + out["completion_tokens"])
     if cache and out["parsed"] is not None:
         cache.parent.mkdir(parents=True, exist_ok=True)

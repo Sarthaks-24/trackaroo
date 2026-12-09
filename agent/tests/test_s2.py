@@ -1,3 +1,4 @@
+import asyncio
 import json
 
 import httpx
@@ -147,13 +148,28 @@ def test_second_short_429_drops_to_tier_2_without_exhausting(groq):
     assert tier == 2 and not llm.is_exhausted("main-model")
 
 
-def test_long_429_marks_model_exhausted_and_drops_to_tier_2(groq):
+def test_long_non_daily_429_cools_the_model_down_briefly(groq, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    t0 = datetime(2027, 1, 12, 10, 0, tzinfo=timezone.utc)
+    monkeypatch.setattr(llm, "_utcnow", lambda: t0)
     groq.script += [limit(120), ok(REPLY)]
     _, usage, tier = extract()
     assert tier == 2 and llm.is_exhausted("main-model") and groq.slept == []
+    assert llm._exhausted["main-model"] == t0 + timedelta(seconds=120)
     groq.script += [ok(REPLY)]
     _, _, tier = extract()
     assert tier == 2 and [b["model"] for b in groq.seen][-1] == "backup-model" and len(groq.seen) == 3
+    monkeypatch.setattr(llm, "_utcnow", lambda: t0 + timedelta(seconds=121))
+    assert not llm.is_exhausted("main-model")
+
+
+def test_unparsed_429_cooldown_is_capped_not_a_whole_day(groq, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    t0 = datetime(2027, 1, 12, 10, 0, tzinfo=timezone.utc)
+    monkeypatch.setattr(llm, "_utcnow", lambda: t0)
+    groq.script += [limit(99999), ok(REPLY)]
+    extract()
+    assert llm._exhausted["main-model"] == t0 + timedelta(seconds=tiers.COOLDOWN_MAX_S)
 
 
 def test_daily_cap_429_is_detected_from_the_message(groq):
@@ -161,6 +177,7 @@ def test_daily_cap_429_is_detected_from_the_message(groq):
     groq.script += [limit(2, msg), ok(REPLY)]
     _, _, tier = extract()
     assert tier == 2 and llm.is_exhausted("main-model")
+    assert llm._exhausted["main-model"].hour == 0 and llm._exhausted["main-model"].minute == 0
 
 
 def test_retry_after_read_from_message_when_header_missing(groq):
@@ -306,3 +323,109 @@ def test_slot_availability_step_lists_free_slots(mock):
     free = step["detail"]["free"]
     assert step["detail"]["date"] == "2027-01-16" and step["detail"]["attempt"] == "1"
     assert all(set(f) == {"date", "window"} for f in free) and free
+
+
+# review fixes
+
+@pytest.mark.parametrize("resp", [
+    httpx.Response(200, json={"choices": []}), httpx.Response(200, json=[1, 2]),
+    httpx.Response(200, json={"choices": [{}]}), httpx.Response(200, json={"choices": [{"message": None}]}),
+    httpx.Response(200, json={"choices": "x"}), httpx.Response(200, json={"usage": 5}),
+])
+def test_malformed_200_falls_to_tier_2(groq, resp):
+    groq.script += [resp, resp, ok(REPLY)]
+    _, _, tier = extract()
+    assert tier == 2
+
+
+def test_bucket_queue_time_counts_against_max_wait(monkeypatch):
+    now = [0.0]
+
+    async def fake_sleep(s):
+        await asyncio.sleep(0)
+        now[0] += s
+
+    monkeypatch.setattr(llm, "_clock", lambda: now[0])
+    monkeypatch.setattr(llm, "_sleep", fake_sleep)
+    b = llm.Bucket(8000)
+
+    async def go():
+        await b.take(8000)
+        first = asyncio.ensure_future(b.take(4000))
+        await asyncio.sleep(0)
+        with pytest.raises(llm.Unavailable):
+            await b.take(4000, max_wait=40)
+        await first
+    run(go())
+
+
+def test_llm_call_keeps_room_for_its_timeout(groq, monkeypatch):
+    waits = []
+    real = llm.Bucket.take
+
+    async def spy(self, n, max_wait=None):
+        waits.append(max_wait)
+        return await real(self, n, max_wait)
+
+    monkeypatch.setattr(llm.Bucket, "take", spy)
+    groq.script += [ok(REPLY)]
+    extract(remaining=60.0)
+    assert waits == [pytest.approx(35.0, abs=0.5)]
+
+
+def test_create_ticket_still_gets_its_window_after_analysis_overran(mock):
+    async def go():
+        async with mock_client(mock) as c:
+            steps = tools.Steps()
+            steps.t0 -= 500
+            t = pipeline.fallback_ticket("OVER-1")
+            await pipeline._create(c, steps, "OVER-1", t, [])
+            return t
+    assert run(go())["booking"]["ticket_id"]
+
+
+def test_availability_has_its_own_deadline_after_a_slow_llm(groq, mock, monkeypatch):
+    made = []
+
+    class S(tools.Steps):
+        def __init__(self):
+            super().__init__()
+            made.append(self)
+
+    async def slow(thread, customer, remaining_s):
+        made[0].t0 -= remaining_s
+        return {**REPLY, "slot_date": "2027-01-14"}, {**pipeline.NO_USAGE, "attempts": []}, 1
+
+    monkeypatch.setattr(tools, "Steps", S)
+    monkeypatch.setattr(pipeline, "extract", slow)
+    trace = run_pipeline(mock, thread("Saturday morning service chahiye", tid="AV-1"))
+    assert trace["ticket"]["booking"]["status"] == "booked"
+
+
+def test_usage_survives_a_failure_after_the_llm_calls(groq, mock, monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(rules, "select_vehicle", boom)
+    groq.script.append(ok(REPLY, 700, 120))
+    trace = run_pipeline(mock, thread(tid="USE-1"))
+    assert any(f.startswith("internal_error") for f in trace["rules_fired"])
+    assert trace["ticket"]["usage"] == {"llm_calls": 1, "prompt_tokens": 700, "completion_tokens": 120}
+    assert trace["llm"]["calls"] == 1
+    assert any(s["name"] == "llm" for s in trace["steps"])
+
+
+def test_json_validate_failed_counts_as_a_billed_call(groq):
+    bad = httpx.Response(400, json={"error": {"code": "json_validate_failed", "message": "x",
+                                              "failed_generation": "{oops"}})
+    groq.script += [bad, ok(REPLY, 500, 50)]
+    _, usage, tier = extract()
+    assert tier == 1 and usage["llm_calls"] == 2 and usage["prompt_tokens"] == 500
+
+
+def test_json_validate_failed_keeps_reported_usage(groq):
+    bad = httpx.Response(400, json={"error": {"code": "json_validate_failed", "message": "x", "failed_generation": ""},
+                                    "usage": {"prompt_tokens": 400, "completion_tokens": 30}})
+    groq.script += [bad, bad]
+    _, usage, tier = extract()
+    assert tier == 3 and usage["prompt_tokens"] == 800 and usage["llm_calls"] == 2

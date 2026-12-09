@@ -14,6 +14,8 @@ VALIDATOR = Draft202012Validator(json.loads(SCHEMA_PATH.read_text(encoding="utf-
 
 THREAD_BUDGET_S = 100.0
 CREATE_RESERVE_S = 25.0
+AVAILABILITY_RESERVE_S = 10.0
+MAX_LOOKUPS = 3
 NO_USAGE = {"llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
 
 
@@ -37,7 +39,7 @@ def fallback_ticket(thread_id: str) -> dict:
 
 async def _find_customer(client, steps, deadline, pre, fired):
     for kind, values in (("phone", pre["phones"]), ("reg_number", pre["regs"])):
-        for v in values:
+        for v in values[:MAX_LOOKUPS]:
             try:
                 c = await tools.customer_lookup(client, steps, deadline, **{kind: v})
             except tools.ToolUnavailable:
@@ -71,20 +73,22 @@ def _lead_spans(evidence: list[str], thread: dict) -> list[tuple]:
     return out
 
 
-async def _analyse(thread, client, steps, fired, spans):
-    """Returns (ticket without final booking ids, usage, tier, customer)."""
+async def _analyse(thread, client, steps, fired, spans, spent):
+    """Returns (ticket without final booking ids, usage, tier). `spent` gets the LLM usage as soon as it exists."""
     t0 = steps.t0
-    deadline = t0 + THREAD_BUDGET_S - CREATE_RESERVE_S
+    avail_deadline = t0 + THREAD_BUDGET_S - CREATE_RESERVE_S
+    deadline = avail_deadline - AVAILABILITY_RESERVE_S
     pre = rules.prescan(thread)
     fired.extend(pre["rules_fired"])
     spans.extend(pre["spans"])
-    text = "\n".join(m["text"] for m in rules.customer_messages(thread))
+    text = pre["text"]
 
     customer = await _find_customer(client, steps, deadline, pre, fired)
     reply, usage, tier = await extract(thread, customer, max(0.0, deadline - time.monotonic()))
-    reply = rules.clean_reply(reply)
+    spent.update(usage=usage, tier=tier)
     for a in usage.get("attempts", []):
         steps.add_at("llm", a["started"], a["ended"], a["status"], a["detail"])
+    reply = rules.clean_reply(reply)
     if customer is None and reply["vehicle_text"]["reg"]:
         reg = rules.norm_reg(reply["vehicle_text"]["reg"])
         if reg not in pre["regs"]:
@@ -112,7 +116,7 @@ async def _analyse(thread, client, steps, fired, spans):
     avail = None
     if rules.needs_availability(intent, reply["slot_wanted"], reply["slot_date"], reply["slot_window"]):
         try:
-            avail = await tools.slot_availability(client, steps, deadline, reply["slot_date"], reply["slot_window"]) or "none"
+            avail = await tools.slot_availability(client, steps, avail_deadline, reply["slot_date"], reply["slot_window"]) or "none"
         except tools.ToolUnavailable:
             avail = "unavailable"
             fired.append("availability_unavailable")
@@ -157,7 +161,7 @@ async def _analyse(thread, client, steps, fired, spans):
 
 async def _create(client, steps, thread_id, ticket, fired) -> None:
     """Always creates the ticket: same key every attempt; a rejected slot is retried with slot_id null."""
-    deadline = steps.t0 + THREAD_BUDGET_S
+    deadline = max(steps.t0 + THREAD_BUDGET_S, time.monotonic() + CREATE_RESERVE_S)
     b = ticket["booking"]
     body = {"thread_id": thread_id, "customer_id": ticket["customer_id"], "intent": ticket["intent"],
             "slot_id": b["slot_id"], "summary": _summary(ticket), "escalate": ticket["escalation"]["escalate"]}
@@ -179,6 +183,20 @@ async def _create(client, steps, thread_id, ticket, fired) -> None:
         b["status"] = "booked" if b["slot_id"] else "awaiting_customer"
 
 
+def _sanitise(ticket: dict, thread_id: str) -> dict:
+    """Replace only the invalid top-level fields; the created ticket id and the customer id survive when valid."""
+    safe = fallback_ticket(thread_id)
+    bad = {e.path[0] for e in VALIDATOR.iter_errors(ticket) if e.path}
+    fixed = {**safe, **{k: v for k, v in ticket.items() if k in safe and k not in bad}}
+    booking = ticket.get("booking")
+    ticket_id = booking.get("ticket_id") if isinstance(booking, dict) else None
+    fixed["booking"] = {**fixed["booking"], "ticket_id": ticket_id}
+    if not list(VALIDATOR.iter_errors(fixed)):
+        return fixed
+    safe["booking"]["ticket_id"], safe["customer_id"] = ticket_id, ticket.get("customer_id")
+    return safe if not list(VALIDATOR.iter_errors(safe)) else fallback_ticket(thread_id)
+
+
 async def process_thread(thread: dict, client) -> dict:
     """Never raises. Returns the TraceRecord; trace["ticket"] is schema-valid."""
     steps = tools.Steps()
@@ -186,16 +204,18 @@ async def process_thread(thread: dict, client) -> dict:
     thread_id = str(thread.get("thread_id") or "unknown") if isinstance(thread, dict) else "unknown"
     fired: list[str] = []
     spans: list[tuple] = []
-    usage, tier = dict(NO_USAGE), 3
+    usage, tier, spent = dict(NO_USAGE), 3, {}
     try:
-        ticket, usage, tier = await _analyse(thread, client, steps, fired, spans)
+        ticket, usage, tier = await _analyse(thread, client, steps, fired, spans, spent)
     except Exception as e:
         fired.append(f"internal_error:{type(e).__name__}")
         ticket, spans = fallback_ticket(thread_id), []
+        usage, tier = spent.get("usage", usage), spent.get("tier", tier)
+        ticket["usage"] = {k: usage[k] for k in NO_USAGE}
     await _create(client, steps, thread_id, ticket, fired)
     if list(VALIDATOR.iter_errors(ticket)):
         fired.append("schema_invalid_fallback")
-        ticket = fallback_ticket(thread_id)
+        ticket = _sanitise(ticket, thread_id)
     llm = None
     if usage.get("llm_calls"):
         llm = {"model": usage.get("model"), "calls": usage["llm_calls"],
