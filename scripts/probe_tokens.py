@@ -1,4 +1,5 @@
 """S0 token probe: render the extract prompt for 20 tune threads and measure real Groq usage."""
+import asyncio
 import json
 import os
 import sys
@@ -9,7 +10,7 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "agent"))
-from app.llm import call_llm, render_prompt  # noqa: E402
+from app.llm import RateLimited, Rejected, Unavailable, call_llm, render_prompt  # noqa: E402
 
 MODEL = os.environ.get("PROBE_MODEL", "openai/gpt-oss-120b")
 TPM = 8000
@@ -45,16 +46,16 @@ def main():
         prompt = render_prompt(thread, find_customer(thread, customers))
         while True:
             try:
-                res = call_llm(prompt, MODEL, timeout=60)
+                res = asyncio.run(call_llm(prompt, MODEL, timeout=60))
                 break
-            except httpx.HTTPStatusError as e:
-                if e.response.status_code in (401, 403):
-                    sys.exit(f"Key rejected by Groq (HTTP {e.response.status_code}). Stopping.")
-                if e.response.status_code != 429:
-                    raise
-                wait = float(e.response.headers.get("retry-after", 10))
-                print(f"{tid}: 429, waiting {wait}s")
-                time.sleep(wait + 1)
+            except RateLimited as e:
+                print(f"{tid}: 429, waiting {e.retry_after}s")
+                time.sleep(e.retry_after + 1)
+            except Rejected as e:
+                sys.exit(f"{tid}: request rejected ({e}). Stopping.")
+            except Unavailable as e:
+                print(f"{tid}: unavailable ({e}), waiting 10s")
+                time.sleep(10)
         total = res["prompt_tokens"] + res["completion_tokens"]
         ok = res["parsed"] is not None
         hit = ok and res["parsed"].get("intent") == label["expected"]["intent"]
