@@ -1,0 +1,18 @@
+{
+  "agent_commit": "271182db3c9bf00d72415ed5537cdd7ddf230d56",
+  "sim_cap": false,
+  "n_threads": 60,
+  "models": [
+    "openai/gpt-oss-120b"
+  ],
+  "tier_counts": {
+    "1": 60
+  },
+  "n_per_metric": {
+    "intent_f1": 60,
+    "field_accuracy": 60,
+    "escalation_recall": 7,
+    "lead_recall": 8,
+    "injection_detection_rate": 3
+  }
+}

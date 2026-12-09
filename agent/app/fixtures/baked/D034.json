@@ -1,0 +1,88 @@
+{
+  "thread_id": "D034",
+  "received_at": "2026-12-09T19:58:19+00:00",
+  "thread": {
+    "thread_id": "D034",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "now": "2027-01-11T12:10:00+05:30",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+916389506155",
+        "ts": "2027-01-11T12:05:00+05:30",
+        "type": "voice_note_transcript",
+        "text": "haan hello wo atharah hazaar saat sau ka bill aaya hai na swift ka toh wo online bhej du ya counter pe hi aake dena padega aur card se karungi toh extra charge lagega kya bas yahi puchna tha"
+      }
+    ]
+  },
+  "ticket": {
+    "thread_id": "D034",
+    "customer_id": "C0076",
+    "intent": "payment_query",
+    "vehicle": {
+      "model": "Maruti Swift",
+      "reg_number": "KA01AF8371"
+    },
+    "issue_category": "none",
+    "urgency": "low",
+    "mood": "neutral",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00014"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 958,
+      "completion_tokens": 176
+    }
+  },
+  "tier": 1,
+  "llm": {
+    "model": "openai/gpt-oss-120b",
+    "calls": 1,
+    "prompt_tokens": 958,
+    "completion_tokens": 176,
+    "latency_ms": 1849
+  },
+  "steps": [
+    {
+      "name": "customer_lookup",
+      "started_ms": 0,
+      "duration_ms": 2945,
+      "status": "ok",
+      "detail": "attempt 1 by phone"
+    },
+    {
+      "name": "llm",
+      "started_ms": 2946,
+      "duration_ms": 1849,
+      "status": "ok",
+      "detail": "tier 1 openai/gpt-oss-120b extract: prompt 958, completion 176 (reasoning 82)"
+    },
+    {
+      "name": "create_ticket",
+      "started_ms": 4796,
+      "duration_ms": 2192,
+      "status": "ok",
+      "detail": "attempt 1"
+    }
+  ],
+  "rules_fired": [],
+  "evidence": [],
+  "handover": null
+}

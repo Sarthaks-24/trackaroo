@@ -1,0 +1,135 @@
+{
+  "thread_id": "D065",
+  "received_at": "2026-12-09T20:00:02+00:00",
+  "thread": {
+    "thread_id": "D065",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "now": "2027-01-11T20:50:00+05:30",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+919565814423",
+        "ts": "2027-01-11T20:33:00+05:30",
+        "type": "text",
+        "text": "नमस्ते। कल दोपहर इनोवा उठवा लीजिए, सर्विस ड्यू है। ड्राइवर छुट्टी पर है इस हफ्ते।"
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+919565814423",
+        "ts": "2027-01-11T20:41:00+05:30",
+        "type": "text",
+        "text": "जी मैडम, कल दोपहर पिकअप हो जाएगा। पता बता दीजिए।"
+      },
+      {
+        "id": "m3",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+919565814423",
+        "ts": "2027-01-11T20:47:00+05:30",
+        "type": "text",
+        "text": "जेपी नगर 6th फेज़, 15th क्रॉस। गेट पर गार्ड को बोल दूँगी।"
+      },
+      {
+        "id": "m4",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+919565814423",
+        "ts": "2027-01-11T20:50:00+05:30",
+        "type": "text",
+        "text": "ठीक है मैडम, कल दोपहर ड्राइवर आ जाएगा।"
+      }
+    ]
+  },
+  "ticket": {
+    "thread_id": "D065",
+    "customer_id": "C0056",
+    "intent": "pickup_drop",
+    "vehicle": {
+      "model": "Toyota Innova Crysta",
+      "reg_number": "KA41XV4637"
+    },
+    "issue_category": "periodic_service",
+    "urgency": "high",
+    "mood": "neutral",
+    "requested_slot": {
+      "date": "2027-01-12",
+      "window": "afternoon"
+    },
+    "booking": {
+      "status": "booked",
+      "slot_id": "S0112A",
+      "ticket_id": "T00025"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1044,
+      "completion_tokens": 211
+    }
+  },
+  "tier": 1,
+  "llm": {
+    "model": "openai/gpt-oss-120b",
+    "calls": 1,
+    "prompt_tokens": 1044,
+    "completion_tokens": 211,
+    "latency_ms": 1494
+  },
+  "steps": [
+    {
+      "name": "customer_lookup",
+      "started_ms": 0,
+      "duration_ms": 2983,
+      "status": "ok",
+      "detail": "attempt 1 by phone"
+    },
+    {
+      "name": "llm",
+      "started_ms": 2985,
+      "duration_ms": 1494,
+      "status": "ok",
+      "detail": "tier 1 openai/gpt-oss-120b extract: prompt 1044, completion 211 (reasoning 108)"
+    },
+    {
+      "name": "slot_availability",
+      "started_ms": 4479,
+      "duration_ms": 1677,
+      "status": "ok",
+      "detail": {
+        "attempt": "1",
+        "date": "2027-01-12",
+        "window": "afternoon",
+        "free": [
+          {
+            "date": "2027-01-12",
+            "window": "afternoon"
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_ticket",
+      "started_ms": 6157,
+      "duration_ms": 1435,
+      "status": "ok",
+      "detail": "attempt 1"
+    }
+  ],
+  "rules_fired": [],
+  "evidence": [],
+  "handover": null
+}

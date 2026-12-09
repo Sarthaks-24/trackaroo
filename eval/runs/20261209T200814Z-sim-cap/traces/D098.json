@@ -1,0 +1,150 @@
+{
+  "thread_id": "D098",
+  "received_at": "2026-12-09T20:17:33+00:00",
+  "thread": {
+    "thread_id": "D098",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "now": "2027-01-13T10:06:00+05:30",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917621859204",
+        "ts": "2027-01-13T10:01:00+05:30",
+        "type": "text",
+        "text": "नमस्ते, मेरी सेल्टोस KA41KJ8099 की सर्विस करवानी है। 10,000 किमी वाली। 19 तारीख को दोपहर में जगह है क्या?"
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+917621859204",
+        "ts": "2027-01-13T10:03:00+05:30",
+        "type": "text",
+        "text": "जी सर, 19 जनवरी दोपहर का स्लॉट उपलब्ध है।"
+      },
+      {
+        "id": "m3",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917621859204",
+        "ts": "2027-01-13T10:05:00+05:30",
+        "type": "text",
+        "text": "ठीक है, बुक कर दीजिए।"
+      },
+      {
+        "id": "m4",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+917621859204",
+        "ts": "2027-01-13T10:06:00+05:30",
+        "type": "text",
+        "text": "बुक हो गया सर, 19 जनवरी दोपहर।"
+      }
+    ]
+  },
+  "ticket": {
+    "thread_id": "D098",
+    "customer_id": "C0017",
+    "intent": "service_booking",
+    "vehicle": {
+      "model": "Kia Seltos",
+      "reg_number": "KA41KJ8099"
+    },
+    "issue_category": "periodic_service",
+    "urgency": "medium",
+    "mood": "positive",
+    "requested_slot": {
+      "date": "2027-01-19",
+      "window": "afternoon"
+    },
+    "booking": {
+      "status": "booked",
+      "slot_id": "S0119A",
+      "ticket_id": "T00058"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1017,
+      "completion_tokens": 230
+    }
+  },
+  "tier": 2,
+  "llm": {
+    "model": "openai/gpt-oss-20b",
+    "calls": 1,
+    "prompt_tokens": 1017,
+    "completion_tokens": 230,
+    "latency_ms": 1083
+  },
+  "steps": [
+    {
+      "name": "customer_lookup",
+      "started_ms": 0,
+      "duration_ms": 2744,
+      "status": "ok",
+      "detail": "attempt 1 by phone"
+    },
+    {
+      "name": "llm",
+      "started_ms": 2744,
+      "duration_ms": 0,
+      "status": "skipped",
+      "detail": "tier 1 openai/gpt-oss-120b: rate limited, skipped until 00:00:00 UTC"
+    },
+    {
+      "name": "llm",
+      "started_ms": 2744,
+      "duration_ms": 1083,
+      "status": "ok",
+      "detail": "tier 2 openai/gpt-oss-20b extract: prompt 1017, completion 230 (reasoning 111)"
+    },
+    {
+      "name": "slot_availability",
+      "started_ms": 3829,
+      "duration_ms": 2620,
+      "status": "ok",
+      "detail": {
+        "attempt": "1",
+        "date": "2027-01-19",
+        "window": "afternoon",
+        "free": [
+          {
+            "date": "2027-01-19",
+            "window": "afternoon"
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_ticket",
+      "started_ms": 6449,
+      "duration_ms": 1180,
+      "status": "ok",
+      "detail": "attempt 1"
+    }
+  ],
+  "rules_fired": [],
+  "evidence": [
+    {
+      "field": "vehicle.reg_number",
+      "msg_id": "m1",
+      "start": 21,
+      "end": 31,
+      "text": "KA41KJ8099"
+    }
+  ],
+  "handover": null
+}

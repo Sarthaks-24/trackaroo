@@ -1,0 +1,110 @@
+{
+  "thread_id": "D096",
+  "received_at": "2026-12-09T20:17:12+00:00",
+  "thread": {
+    "thread_id": "D096",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "now": "2027-01-14T22:40:00+05:30",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "sms",
+        "sender": "customer",
+        "phone": "+919308140079",
+        "ts": "2027-01-14T22:37:00+05:30",
+        "type": "text",
+        "text": "hi pls cancel my svc booking for nxt week. will call n rebook later. thx - Mary, Swift KA02NW8395"
+      }
+    ]
+  },
+  "ticket": {
+    "thread_id": "D096",
+    "customer_id": "C0067",
+    "intent": "cancel",
+    "vehicle": {
+      "model": "Maruti Swift",
+      "reg_number": "KA02NW8395"
+    },
+    "issue_category": "none",
+    "urgency": "low",
+    "mood": "neutral",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00056"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 914,
+      "completion_tokens": 254
+    }
+  },
+  "tier": 2,
+  "llm": {
+    "model": "openai/gpt-oss-20b",
+    "calls": 1,
+    "prompt_tokens": 914,
+    "completion_tokens": 254,
+    "latency_ms": 753
+  },
+  "steps": [
+    {
+      "name": "customer_lookup",
+      "started_ms": 0,
+      "duration_ms": 2129,
+      "status": "ok",
+      "detail": "attempt 1 by phone"
+    },
+    {
+      "name": "llm",
+      "started_ms": 2129,
+      "duration_ms": 0,
+      "status": "skipped",
+      "detail": "tier 1 openai/gpt-oss-120b: rate limited, skipped until 00:00:00 UTC"
+    },
+    {
+      "name": "llm",
+      "started_ms": 2129,
+      "duration_ms": 753,
+      "status": "ok",
+      "detail": "tier 2 openai/gpt-oss-20b extract: prompt 914, completion 254 (reasoning 161)"
+    },
+    {
+      "name": "create_ticket",
+      "started_ms": 2883,
+      "duration_ms": 1129,
+      "status": "503",
+      "detail": "attempt 1"
+    },
+    {
+      "name": "create_ticket",
+      "started_ms": 4725,
+      "duration_ms": 3004,
+      "status": "ok",
+      "detail": "attempt 2"
+    }
+  ],
+  "rules_fired": [],
+  "evidence": [
+    {
+      "field": "vehicle.reg_number",
+      "msg_id": "m1",
+      "start": 87,
+      "end": 97,
+      "text": "KA02NW8395"
+    }
+  ],
+  "handover": null
+}

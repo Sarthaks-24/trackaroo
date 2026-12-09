@@ -1,5 +1,12 @@
 # v1 status (newest first)
 
+## 2026-12-10 01:50 IST: S6 held-out run, cap simulation, traces baked, placeholders filled (push NOT done)
+- Held-out run (60 threads, all tier 1, `eval/runs/20261209T195605Z`, `results.json`): intent_f1 0.903, field_accuracy 0.943, escalation_recall 0.857 (6 of 7), lead_recall 0.875, injection 0.333 (1 of 3), avg_tokens 1243, 1.0 calls, p50 8.8 s. 0 duplicates, 0 missing tickets, 0 schema errors, 0 errors. Not retuned.
+- Cap simulation (`eval/runs/20261209T200814Z-sim-cap`): a real Groq daily cap on tier 1 hit after 7 threads (before the simulated cutoff at 39), so 53 of 60 ran on tier 2. intent_f1 0.812, field_accuracy 0.912, escalation 1.0, lead_recall 0.625. This is not the planned 65% split; reported as such.
+- AI council reviewed all 40 blind labels: 0 wrong, 12 judgement calls (`cache/council-2026-12-10/`). Owner spot-check count not stated. No label changed.
+- Done: traces baked from the held-out run, DECISIONS, CHANGELOG, README, OPERATIONS filled. 357 pytest pass, 5 skipped (no `web/dist`). Secret scan of the staged files clean.
+- Not done: Docker image rebuild (Docker not running), live URL placeholders (README, docs/API.md, DECISIONS Render note), push, deploy.
+
 ## 2026-12-09 17:14 IST: S4 Hindi label toggle on the cockpit
 - Central en/hi table in `web/src/lib/strings.ts` (131 keys, parity script `npm run check:strings`, also run by `npm run build`), toggle beside the theme toggle, choice kept in localStorage `gd-lang`, `lang="hi"` on the root. Axe: 0 violations in Hindi (1366 and 375, light and dark) and in English. Screenshots in `cache/v1/ui-shots/cockpit-hi-*.jpg`. Hindi copy not reviewed by a native speaker.
 

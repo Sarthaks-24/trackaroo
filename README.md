@@ -112,7 +112,7 @@ Details are in `docs/ARCHITECTURE.md`.
 | `docs/` | Architecture, operations, API, deployment, environment |
 | `ai-logs/` | Exported AI sessions |
 | `cache/` | Plans, council and review transcripts, status log. Committed on purpose, no secrets in it |
-| `DECISIONS.md`, `CHANGELOG.md`, `results.json` | Submission files. `results.json` is written at the end (`[S6: fill from results.json]`) |
+| `DECISIONS.md`, `CHANGELOG.md`, `results.json` | Submission files. `results.json` holds the held-out run: intent_f1 0.903, field_accuracy 0.943, escalation_recall 0.857, avg_llm_calls 1.0, avg_tokens 1243 |
 
 ## Docs
 

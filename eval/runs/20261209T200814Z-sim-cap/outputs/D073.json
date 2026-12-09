@@ -1,0 +1,42 @@
+{
+  "output": {
+    "thread_id": "D073",
+    "customer_id": "C0010",
+    "intent": "service_booking",
+    "vehicle": {
+      "model": "Toyota Glanza",
+      "reg_number": "MH12KB1943"
+    },
+    "issue_category": "periodic_service",
+    "urgency": "medium",
+    "mood": "frustrated",
+    "requested_slot": null,
+    "booking": {
+      "status": "awaiting_customer",
+      "slot_id": null,
+      "ticket_id": "T00033"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": true,
+      "interest": "exchange",
+      "evidence": [
+        "Hi, any update on the Glanza? It's been 4 days now. Need it back by the weekend ideally.",
+        "Oh missed that. Let me check. Honestly wondering if it's worth putting 12k into it — would you take the Glanza in exchange if I picked up something new from you?"
+      ]
+    },
+    "injection_detected": false,
+    "needs_human": true,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1059,
+      "completion_tokens": 389
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 5865,
+  "error": null
+}

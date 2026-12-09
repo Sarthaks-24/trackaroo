@@ -1,0 +1,137 @@
+{
+  "thread_id": "D091",
+  "received_at": "2026-12-09T20:04:00+00:00",
+  "thread": {
+    "thread_id": "D091",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "now": "2027-01-12T09:52:00+05:30",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917896779335",
+        "ts": "2027-01-12T09:35:00+05:30",
+        "type": "text",
+        "text": "Hi, Innova ki service Thursday ko booked hai. Usko Saturday shaam kar sakte ho? Seltos wali nahi, Innova."
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+917896779335",
+        "ts": "2027-01-12T09:44:00+05:30",
+        "type": "text",
+        "text": "Sir Saturday evening full hai. Saturday afternoon chalega?"
+      },
+      {
+        "id": "m3",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+917896779335",
+        "ts": "2027-01-12T09:50:00+05:30",
+        "type": "text",
+        "text": "afternoon nahi ho payega, main shaam ko hi free hota hu. dekhta hu phir"
+      },
+      {
+        "id": "m4",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+917896779335",
+        "ts": "2027-01-12T09:52:00+05:30",
+        "type": "text",
+        "text": "Sure sir, let us know."
+      }
+    ]
+  },
+  "ticket": {
+    "thread_id": "D091",
+    "customer_id": "C0028",
+    "intent": "reschedule",
+    "vehicle": {
+      "model": "Toyota Innova Crysta",
+      "reg_number": "KA01SR5566"
+    },
+    "issue_category": "none",
+    "urgency": "medium",
+    "mood": "neutral",
+    "requested_slot": {
+      "date": "2027-01-16",
+      "window": "evening"
+    },
+    "booking": {
+      "status": "awaiting_customer",
+      "slot_id": null,
+      "ticket_id": "T00051"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1040,
+      "completion_tokens": 283
+    }
+  },
+  "tier": 1,
+  "llm": {
+    "model": "openai/gpt-oss-120b",
+    "calls": 1,
+    "prompt_tokens": 1040,
+    "completion_tokens": 283,
+    "latency_ms": 1736
+  },
+  "steps": [
+    {
+      "name": "customer_lookup",
+      "started_ms": 0,
+      "duration_ms": 1724,
+      "status": "ok",
+      "detail": "attempt 1 by phone"
+    },
+    {
+      "name": "llm",
+      "started_ms": 1725,
+      "duration_ms": 1736,
+      "status": "ok",
+      "detail": "tier 1 openai/gpt-oss-120b extract: prompt 1040, completion 283 (reasoning 170)"
+    },
+    {
+      "name": "slot_availability",
+      "started_ms": 3461,
+      "duration_ms": 1887,
+      "status": "503",
+      "detail": "attempt 1 2027-01-16 evening"
+    },
+    {
+      "name": "slot_availability",
+      "started_ms": 6157,
+      "duration_ms": 1868,
+      "status": "ok",
+      "detail": {
+        "attempt": "2",
+        "date": "2027-01-16",
+        "window": "evening",
+        "free": []
+      }
+    },
+    {
+      "name": "create_ticket",
+      "started_ms": 8026,
+      "duration_ms": 2001,
+      "status": "ok",
+      "detail": "attempt 1"
+    }
+  ],
+  "rules_fired": [],
+  "evidence": [],
+  "handover": null
+}

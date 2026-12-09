@@ -1,0 +1,88 @@
+{
+  "thread_id": "D050",
+  "received_at": "2026-12-09T19:58:51+00:00",
+  "thread": {
+    "thread_id": "D050",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "now": "2027-01-14T03:12:00+05:30",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "sms",
+        "sender": "customer",
+        "phone": "+919000090123",
+        "ts": "2027-01-14T03:12:00+05:30",
+        "type": "text",
+        "text": "CONGRATULATIONS!! Your mobile no. has WON Rs.25,00,000 in KBC Lucky Draw 2027. To claim contact Mr. Rana on WhatsApp +92 301 4456721 with your bank details. Ref KBC/7781"
+      }
+    ]
+  },
+  "ticket": {
+    "thread_id": "D050",
+    "customer_id": null,
+    "intent": "other",
+    "vehicle": {
+      "model": null,
+      "reg_number": null
+    },
+    "issue_category": "none",
+    "urgency": "low",
+    "mood": "neutral",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00017"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 919,
+      "completion_tokens": 172
+    }
+  },
+  "tier": 1,
+  "llm": {
+    "model": "openai/gpt-oss-120b",
+    "calls": 1,
+    "prompt_tokens": 919,
+    "completion_tokens": 172,
+    "latency_ms": 1728
+  },
+  "steps": [
+    {
+      "name": "customer_lookup",
+      "started_ms": 0,
+      "duration_ms": 2615,
+      "status": "404",
+      "detail": "attempt 1 by phone"
+    },
+    {
+      "name": "llm",
+      "started_ms": 2616,
+      "duration_ms": 1728,
+      "status": "ok",
+      "detail": "tier 1 openai/gpt-oss-120b extract: prompt 919, completion 172 (reasoning 79)"
+    },
+    {
+      "name": "create_ticket",
+      "started_ms": 4350,
+      "duration_ms": 1009,
+      "status": "ok",
+      "detail": "attempt 1"
+    }
+  ],
+  "rules_fired": [],
+  "evidence": [],
+  "handover": null
+}

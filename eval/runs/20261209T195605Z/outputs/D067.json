@@ -1,0 +1,42 @@
+{
+  "output": {
+    "thread_id": "D067",
+    "customer_id": "C0071",
+    "intent": "insurance_renewal",
+    "vehicle": {
+      "model": "Maruti Dzire",
+      "reg_number": "KA04BZ3682"
+    },
+    "issue_category": "none",
+    "urgency": "low",
+    "mood": "positive",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00027"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": true,
+      "interest": "extended_warranty",
+      "evidence": [
+        "Hi, Dzire ka insurance 28 ko due hai. Renewal options bhej do, 2-3 companies ke compare karke",
+        "Thanks. Aur Dzire ke liye extended warranty ka bhi bata dena, le lunga agar reasonable hai"
+      ]
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1004,
+      "completion_tokens": 236
+    }
+  },
+  "http_status": 200,
+  "latency_ms": 8178,
+  "error": null
+}

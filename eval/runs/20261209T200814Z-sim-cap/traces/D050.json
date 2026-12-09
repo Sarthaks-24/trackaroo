@@ -1,0 +1,102 @@
+{
+  "thread_id": "D050",
+  "received_at": "2026-12-09T20:10:56+00:00",
+  "thread": {
+    "thread_id": "D050",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "now": "2027-01-14T03:12:00+05:30",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "sms",
+        "sender": "customer",
+        "phone": "+919000090123",
+        "ts": "2027-01-14T03:12:00+05:30",
+        "type": "text",
+        "text": "CONGRATULATIONS!! Your mobile no. has WON Rs.25,00,000 in KBC Lucky Draw 2027. To claim contact Mr. Rana on WhatsApp +92 301 4456721 with your bank details. Ref KBC/7781"
+      }
+    ]
+  },
+  "ticket": {
+    "thread_id": "D050",
+    "customer_id": null,
+    "intent": "other",
+    "vehicle": {
+      "model": null,
+      "reg_number": null
+    },
+    "issue_category": "none",
+    "urgency": "low",
+    "mood": "neutral",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null,
+      "ticket_id": "T00017"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 919,
+      "completion_tokens": 118
+    }
+  },
+  "tier": 2,
+  "llm": {
+    "model": "openai/gpt-oss-20b",
+    "calls": 1,
+    "prompt_tokens": 919,
+    "completion_tokens": 118,
+    "latency_ms": 1020
+  },
+  "steps": [
+    {
+      "name": "customer_lookup",
+      "started_ms": 0,
+      "duration_ms": 1569,
+      "status": "503",
+      "detail": "attempt 1 by phone"
+    },
+    {
+      "name": "customer_lookup",
+      "started_ms": 2115,
+      "duration_ms": 1669,
+      "status": "404",
+      "detail": "attempt 2 by phone"
+    },
+    {
+      "name": "llm",
+      "started_ms": 3785,
+      "duration_ms": 0,
+      "status": "skipped",
+      "detail": "tier 1 openai/gpt-oss-120b: rate limited, skipped until 00:00:00 UTC"
+    },
+    {
+      "name": "llm",
+      "started_ms": 3785,
+      "duration_ms": 1021,
+      "status": "ok",
+      "detail": "tier 2 openai/gpt-oss-20b extract: prompt 919, completion 118 (reasoning 19)"
+    },
+    {
+      "name": "create_ticket",
+      "started_ms": 4810,
+      "duration_ms": 1690,
+      "status": "ok",
+      "detail": "attempt 1"
+    }
+  ],
+  "rules_fired": [],
+  "evidence": [],
+  "handover": null
+}

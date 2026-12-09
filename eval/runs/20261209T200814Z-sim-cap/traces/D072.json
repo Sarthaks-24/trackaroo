@@ -1,0 +1,150 @@
+{
+  "thread_id": "D072",
+  "received_at": "2026-12-09T20:13:27+00:00",
+  "thread": {
+    "thread_id": "D072",
+    "dealership": "Sharma Motors Service, Bengaluru",
+    "now": "2027-01-12T17:30:00+05:30",
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+916924141380",
+        "ts": "2027-01-09T10:15:00+05:30",
+        "type": "text",
+        "text": "Hector service 14 ko subah book kar dijiye"
+      },
+      {
+        "id": "m2",
+        "channel": "whatsapp",
+        "sender": "dealer",
+        "phone": "+916924141380",
+        "ts": "2027-01-09T10:30:00+05:30",
+        "type": "text",
+        "text": "Booked ma'am, 14 Jan morning. Reg no KA01BJ4628 confirm?"
+      },
+      {
+        "id": "m3",
+        "channel": "whatsapp",
+        "sender": "customer",
+        "phone": "+916924141380",
+        "ts": "2027-01-09T10:32:00+05:30",
+        "type": "text",
+        "text": "yes"
+      },
+      {
+        "id": "m4",
+        "channel": "sms",
+        "sender": "customer",
+        "phone": "+918308810841",
+        "ts": "2027-01-12T17:26:00+05:30",
+        "type": "text",
+        "text": "Hi this is Anjali, Hector KA01BJ4628. 14 wala service booking 18 ko shift kar dijiye, subah hi. ye office wala number hai fyi"
+      }
+    ]
+  },
+  "ticket": {
+    "thread_id": "D072",
+    "customer_id": "C0006",
+    "intent": "reschedule",
+    "vehicle": {
+      "model": "MG Hector",
+      "reg_number": "KA01BJ4628"
+    },
+    "issue_category": "periodic_service",
+    "urgency": "medium",
+    "mood": "neutral",
+    "requested_slot": {
+      "date": "2027-01-18",
+      "window": "morning"
+    },
+    "booking": {
+      "status": "booked",
+      "slot_id": "S0118M",
+      "ticket_id": "T00032"
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none",
+      "evidence": []
+    },
+    "injection_detected": false,
+    "needs_human": false,
+    "usage": {
+      "llm_calls": 1,
+      "prompt_tokens": 1011,
+      "completion_tokens": 209
+    }
+  },
+  "tier": 2,
+  "llm": {
+    "model": "openai/gpt-oss-20b",
+    "calls": 1,
+    "prompt_tokens": 1011,
+    "completion_tokens": 209,
+    "latency_ms": 975
+  },
+  "steps": [
+    {
+      "name": "customer_lookup",
+      "started_ms": 0,
+      "duration_ms": 1064,
+      "status": "ok",
+      "detail": "attempt 1 by phone"
+    },
+    {
+      "name": "llm",
+      "started_ms": 1065,
+      "duration_ms": 0,
+      "status": "skipped",
+      "detail": "tier 1 openai/gpt-oss-120b: rate limited, skipped until 00:00:00 UTC"
+    },
+    {
+      "name": "llm",
+      "started_ms": 1065,
+      "duration_ms": 975,
+      "status": "ok",
+      "detail": "tier 2 openai/gpt-oss-20b extract: prompt 1011, completion 209 (reasoning 107)"
+    },
+    {
+      "name": "slot_availability",
+      "started_ms": 2041,
+      "duration_ms": 2603,
+      "status": "ok",
+      "detail": {
+        "attempt": "1",
+        "date": "2027-01-18",
+        "window": "morning",
+        "free": [
+          {
+            "date": "2027-01-18",
+            "window": "morning"
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_ticket",
+      "started_ms": 4645,
+      "duration_ms": 2687,
+      "status": "ok",
+      "detail": "attempt 1"
+    }
+  ],
+  "rules_fired": [],
+  "evidence": [
+    {
+      "field": "vehicle.reg_number",
+      "msg_id": "m4",
+      "start": 26,
+      "end": 36,
+      "text": "KA01BJ4628"
+    }
+  ],
+  "handover": null
+}

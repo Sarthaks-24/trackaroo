@@ -78,7 +78,7 @@ Goal: see what happens when tier 1 hits its daily cap partway through a run, wit
 2. In Git Bash: `export SIM_TIER1_CUTOFF=0.65 SIM_TOTAL=60`.
 3. Run `scripts/run_split.sh holdout <out-dir>` (or the same for the final held-out set).
 
-After 65% of `SIM_TOTAL` tier 1 calls, tier 1 raises a simulated daily-cap 429. The agent then marks the model exhausted and the rest of the threads run on tier 2 and tier 3. `SIM_TOTAL` defaults to 200. Compare `score.txt` with a run without the flag. This uses real tokens for the threads before the cutoff and for tier 2 after it. Result: `[S6: fill from cap simulation run]`.
+After 65% of `SIM_TOTAL` tier 1 calls, tier 1 raises a simulated daily-cap 429. The agent then marks the model exhausted and the rest of the threads run on tier 2 and tier 3. `SIM_TOTAL` defaults to 200. Compare `score.txt` with a run without the flag. This uses real tokens for the threads before the cutoff and for tier 2 after it. Result on 2026-12-10: a real Groq daily cap on tier 1 hit after 7 of 60 threads, before the simulated cutoff at 39, so 53 threads ran on tier 2. intent_f1 0.812, field_accuracy 0.912, escalation_recall 1.0, lead_recall 0.625, avg_tokens 1268, 0 errors, 0 duplicates, 0 threads without a ticket. Held-out run without the cap: intent_f1 0.903, field_accuracy 0.943.
 
 ## Tests
 

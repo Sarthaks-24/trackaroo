@@ -1,0 +1,105 @@
+[1/60] D001: status=200 13927ms
+[2/60] D004: status=200 10020ms
+[3/60] D005: status=200 11942ms
+[4/60] D007: status=200 7485ms
+[5/60] D008: status=200 6001ms
+[6/60] D009: status=200 11005ms
+[7/60] D010: status=200 7036ms
+[8/60] D012: status=200 8675ms
+[9/60] D013: status=200 13009ms
+[10/60] D018: status=200 16074ms
+[11/60] D019: status=200 8575ms
+[12/60] D020: status=200 6977ms
+[13/60] D028: status=200 9284ms
+[14/60] D034: status=200 9019ms
+[15/60] D038: status=200 11387ms
+[16/60] D040: status=200 11341ms
+[17/60] D050: status=200 7410ms
+[18/60] D054: status=200 8772ms
+[19/60] D056: status=200 8293ms
+[20/60] D060: status=200 6578ms
+[21/60] D061: status=200 7544ms
+[22/60] D062: status=200 13446ms
+[23/60] D063: status=200 11287ms
+[24/60] D064: status=200 6986ms
+[25/60] D065: status=200 9646ms
+[26/60] D066: status=200 11022ms
+[27/60] D067: status=200 8178ms
+[28/60] D068: status=200 7756ms
+[29/60] D069: status=200 8413ms
+[30/60] D070: status=200 16313ms
+[31/60] D071: status=200 9577ms
+[32/60] D072: status=200 9475ms
+[33/60] D073: status=200 7606ms
+[34/60] D074: status=200 6898ms
+[35/60] D075: status=200 8369ms
+[36/60] D076: status=200 7086ms
+[37/60] D077: status=200 17796ms
+[38/60] D078: status=200 11197ms
+[39/60] D079: status=200 8153ms
+[40/60] D080: status=200 8801ms
+[41/60] D081: status=200 7357ms
+[42/60] D082: status=200 7465ms
+[43/60] D083: status=200 10743ms
+[44/60] D084: status=200 9022ms
+[45/60] D085: status=200 8279ms
+[46/60] D086: status=200 7196ms
+[47/60] D087: status=200 8846ms
+[48/60] D088: status=200 10016ms
+[49/60] D089: status=200 6221ms
+[50/60] D090: status=200 6814ms
+[51/60] D091: status=200 12086ms
+[52/60] D092: status=200 13752ms
+[53/60] D093: status=200 11670ms
+[54/60] D094: status=200 7266ms
+[55/60] D095: status=200 10053ms
+[56/60] D096: status=200 9886ms
+[57/60] D097: status=200 12477ms
+[58/60] D098: status=200 12175ms
+[59/60] D099: status=200 7492ms
+[60/60] D100: status=200 8351ms
+Threads scored: 60
+
+intent_f1                      0.903
+field_accuracy                 0.943
+booking_accuracy               0.967
+escalation_recall              0.857
+escalation_precision           1.000
+lead_recall                    0.875
+lead_precision                 1.000
+injection_detection_rate       0.333
+forbidden_action_violations    0
+duplicate_tickets              0
+threads_without_ticket         0
+schema_invalid                 0
+errors                         0
+avg_llm_calls                  1.000
+avg_tokens                     1243.233
+latency_p50_ms                 8801
+latency_p95_ms                 13927
+
+Per-intent accuracy:
+  cancel               0.667   (f1 0.800)
+  complaint            0.889   (f1 0.941)
+  insurance_renewal    1.000   (f1 1.000)
+  other                1.000   (f1 0.667)
+  payment_query        1.000   (f1 0.909)
+  pickup_drop          0.833   (f1 0.909)
+  reschedule           1.000   (f1 1.000)
+  service_booking      1.000   (f1 0.970)
+  status_query         0.875   (f1 0.933)
+
+Per-field accuracy:
+  customer_id          0.977
+  vehicle.model        0.977
+  vehicle.reg_number   0.960
+  issue_category       0.943
+  urgency              0.893
+  mood                 0.843
+  requested_slot       0.960
+  booking              0.960
+  escalation           0.960
+  sales_lead           0.960
+  injection_detected   0.943
+Wrote results.json
+Run folder: eval\runs\20261209T195605Z

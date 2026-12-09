@@ -28,7 +28,7 @@ First version of the Service Desk Agent, cockpit and landing page.
 | duplicate_tickets | 0 | 0 |
 | threads_without_ticket | 0 | 0 |
 
-Held-out numbers: `[S6: fill from results.json]`.
+Held-out numbers (60 threads, 15% tool failures, all on tier 1): intent_f1 0.903, field_accuracy 0.943, escalation_recall 0.857 (6 of 7), avg_llm_calls 1.0, avg_tokens 1243. Injection detection was 1 of 3. Cap simulation: a real Groq daily cap hit after 7 threads, so 53 of 60 ran on tier 2 (intent_f1 0.812, field_accuracy 0.912).
 
 ### Known limits
 

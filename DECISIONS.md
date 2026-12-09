@@ -7,7 +7,7 @@ Gaadi Desk, Trackaroo Round 2. "Tune" numbers come from the 40 threads I tuned t
 - **Tier 1:** Groq `openai/gpt-oss-120b`, free, no card. Limits per model: 30 requests/min, 8K tokens/min, 200K tokens/day. The token cap binds first, so each thread gets one LLM call, reasoning effort low, temperature 0.
 - **Tier 2:** `openai/gpt-oss-20b` on the same key with its own limits. I planned `llama-3.1-8b-instant`, but it is not on the key. **Tier 3:** rules only, so a ticket is always created.
 - A token bucket holds calls under 8K tokens/min (estimate first, correct with real usage). A 429 with a short retry-after waits and retries once. A daily-cap 429 skips that model until 00:00 UTC. Any other long 429 cools the model down for at most 3 minutes. Usage counts every billed attempt, reasoning included.
-- **Cap simulation** (tier 1 hits its daily cap after 65% of threads): `[S6: fill from cap simulation run]`.
+- **Cap simulation** (tier 1 hits its daily cap after 65% of threads): planned for 65% of 60 threads, but a real Groq daily-cap 429 on tier 1 (retry-after 198 s) hit after 7 threads, so 53 of 60 ran on tier 2. That is a harsher mix than planned, not the 65% split. Result: intent_f1 0.812, field_accuracy 0.912, escalation recall 1.0, lead recall 0.625, 1268 tokens, 0 errors, 0 duplicates, 0 threads without a ticket, 0 schema errors. The fallback keeps every thread valid; intent and leads drop.
 
 ## What code owns
 
@@ -17,7 +17,7 @@ The model reads the thread: intent, mood, issue, date and window, lead, injectio
 
 ## How the numbers were measured
 
-60 labelled threads split by intent: 40 tune, 20 holdout. The 40 unlabelled threads were labelled by a separate agent that had not seen my prompt or outputs; I spot-checked `[S6: fill: number checked]`. Held-out set = 20 holdout + 40 self-labelled = `[S6: fill n]` threads, scored once with 15% tool failures and the real tier chain: `[S6: fill from results.json]`. Tune, final prompt, 40 threads: intent_f1 0.923, field_accuracy 0.912, escalation recall 1.0, 1262 tokens, 1.0 calls, p50 8.9 s.
+60 labelled threads split by intent: 40 tune, 20 holdout. The 40 unlabelled threads were labelled by a separate agent that had not seen my prompt or outputs; I did not record how many I spot-checked. Instead an AI council reviewed all 40 labels on 2026-12-10, after the held-out run had started, with no label changed: 0 wrong, 12 judgement calls (D064, D066, D070, D075, D078, D079, D084, D087, D090, D092, D093, D099). D092 should have allowed abstain, because the spoken reg has no state code. Held-out set = 20 holdout + 40 self-labelled = 60 threads, scored once with 15% tool failures and the real tier chain (all 60 on tier 1): intent_f1 0.903, field_accuracy 0.943, escalation recall 0.857 (6 of 7), lead recall 0.875, injection detection 0.333 (1 of 3), 1243 tokens, 1.0 calls, p50 8.8 s, p95 13.9 s, 0 duplicates, 0 threads without a ticket, 0 schema errors. Against tune: intent_f1 is 0.02 lower, field accuracy is higher, and escalation recall and injection detection are below tune, and those sets are small (7 and 3 positives), so one miss moves them a lot. I did not retune on this set. Tune, final prompt, 40 threads: intent_f1 0.923, field_accuracy 0.912, escalation recall 1.0, 1262 tokens, 1.0 calls, p50 8.9 s.
 
 ## Tried and dropped
 
