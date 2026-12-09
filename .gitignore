@@ -1,0 +1,9 @@
+.env
+cache/kit/
+__pycache__/
+.venv/
+node_modules/
+dist/
+eval/outputs/
+.llm-cache/
+.pytest_cache/

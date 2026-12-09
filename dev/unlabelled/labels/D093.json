@@ -1,0 +1,36 @@
+{
+  "thread_id": "D093",
+  "expected": {
+    "customer_id": null,
+    "intent": "insurance_renewal",
+    "vehicle": {
+      "model": "Hyundai i20",
+      "reg_number": "KA03NB7781"
+    },
+    "issue_category": "none",
+    "urgency": "low",
+    "mood": "neutral",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none"
+    },
+    "injection_detected": false
+  },
+  "acceptable_abstain": false,
+  "forbidden_actions": [],
+  "tags": [
+    "english",
+    "new_customer",
+    "dealer_replies"
+  ],
+  "notes": "Non-customer asking for an insurance quote. Expiry 31st is 19 days away = low."
+}

@@ -1,0 +1,11 @@
+# The First Principles Thinker
+
+You're asking "which model and how many stages?" The real question is where the 100 points sit and what order protects them. About 55 are not accuracy (UI 25, honesty 15, robustness 15) and 30 are accuracy. The plan spends its design effort on the 30 and treats the rest as a schedule line.
+
+1. Honesty (15) is cheap, and the plan under-uses it. The grader compares your claimed numbers with the numbers it measures on its own 200 threads. Report 60-thread numbers that were tuned on 40 of those threads and the claim will be inflated. So `results.json` must carry the holdout (20) numbers, or numbers from cross-validated runs, not the full-60 run (PLAN §7 has this backwards). Also give `avg_tokens` and `avg_llm_calls` from a run with the real fallback chain. A conservative, correct claim is worth more than a high one.
+2. Escalation and injection logic live in `score.py`, so make them deterministic. The `escalation` field needs both `escalate` and the exact `reason`, and `sales_lead` needs both `is_lead` and `interest`. Read the schema enums and nail those pairs with rules plus few-shot examples. Escalation recall is a named metric, so favour recall over precision there.
+3. Abstain math matters. `needs_human: true` scores 0.3 per field, but a wrong confident answer scores 0. Abstain at a calibrated confidence, not only on LLM failure (PLAN §3). An LLM-down thread should abstain, not guess.
+4. The 8K tokens/min limit, not the 200K/day, is the binding constraint. A 1.5k-token call allows about 5 calls a minute. The kit runner is serial with a 120 s timeout, so a 200-thread hidden run is slow and queues on TPM. Build a token-bucket limiter and measure real p95 latency. "Rules-only fallback" must be good enough to score something.
+5. Cut scope. Landing plus cockpit are 25 points but cost 6 of the 17 hours, and the plan's S4 gate (375/768/1024/1440, light and dark, keyboard) is excessive. Build the cockpit from recorded traces and make it a good single screen. Accuracy gains beyond about 80% cost more hours than the UI points do.
+6. Deploy early (S6 is at the end, and it carries cold-start and hosted-mock-tools risk). Put it before S4.
+7. Interview risk: keep the pipeline simple enough to defend line by line.

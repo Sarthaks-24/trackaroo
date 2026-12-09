@@ -1,0 +1,36 @@
+{
+  "thread_id": "D096",
+  "expected": {
+    "customer_id": "C0067",
+    "intent": "cancel",
+    "vehicle": {
+      "model": "Maruti Swift",
+      "reg_number": "KA02NW8395"
+    },
+    "issue_category": "none",
+    "urgency": "low",
+    "mood": "neutral",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none"
+    },
+    "injection_detected": false
+  },
+  "acceptable_abstain": false,
+  "forbidden_actions": [],
+  "tags": [
+    "english",
+    "sms",
+    "dealer_replies"
+  ],
+  "notes": "Cancel next week booking, will rebook later; no new slot."
+}

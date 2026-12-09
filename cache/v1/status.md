@@ -1,0 +1,31 @@
+# v1 status (newest first)
+
+## 2026-12-09 15:40 IST: "go" given, S0 started
+- Owner added `LLM_API_KEY` to `.env` (only that variable; non-secret defaults for `LLM_PROVIDER`, `LLM_MODEL`, `LLM_FALLBACK_MODEL`, `MOCK_TOOLS_URL` live in `docker-compose.yml`).
+- Prompt template written by the main session: `agent/app/prompts/extract.md` (§6.1 contract, placeholders NOW, CALENDAR, CUSTOMER, THREAD).
+- S0 build and token probe delegated to an implementer agent.
+- Blind labelling of the 40 unlabelled threads (an S1 item) started early in parallel: it reads only the kit, never our prompt or outputs, so starting before S0 closes does not weaken D25. Writes to `dev/unlabelled/labels/`.
+- 15:45 IST: blind labels done, 40 files in `dev/unlabelled/labels/` (D061-D100). Main session re-counted: intents service_booking 10, complaint 6, pickup_drop 5, status_query 4, insurance_renewal 4, reschedule 4, payment_query 4, cancel 2, other 1; booking 14 booked, 5 awaiting, 21 not_needed; 6 escalations; injections D086, D094, D100. Format matches the kit labels (`expected` omits evidence, needs_human, usage). Hard calls the owner should spot-check first: D066 (booked though vehicle unclear), D068, D073 (intent kept status_query, exchange as lead), D076, D082, D083, D086, D090, D091, D092 (spoken reg). Owner spot-check of 10 still pending (S1 gate).
+- Checkpoints rebased from "go" (IST): S0 17:00, S1 20:00, S1b 21:00, S2 01:00, S3 03:00, S4/S5 UI track by 06:00, S6 starts 12-10 08:00 (unchanged), form by 11:00.
+
+## 2026-12-09 15:20 IST: brief update on the cockpit
+- Trackaroo emailed a cockpit hint (non-technical advisor, tier-2/3 city, laptop, plain words, obvious next step). Saved in `cache/brief-updates/`; plan §8.1 and D29 added; S4 gate updated.
+- Schedule: no "go" yet, so the IST checkpoints in PLAN §10 (S0 07:00, S1 11:00) are stale. About 20.5 h remain; checkpoints get rebased at "go".
+
+## 2026-12-09 04:00 IST: ai-logs export set up
+- `scripts/export_ai_log.py` turns a session export zip into `ai-logs/<date>-<nn>-<topic>/` (active branch only, cut at a marker prompt, emails and key-like strings redacted, readable `session.md` plus raw `session.jsonl` and subagent transcripts).
+- Checkpoint: `ai-logs/2026-12-09-01-planning/` starts at the prompt "okay so from now we will start logging"; the earlier approach discussion is excluded as the owner asked. Redaction check: 0 hits.
+- Re-run at the end of each session with the same out dir to refresh it.
+
+## 2026-12-09 03:45 IST: EGM review done, plan revision 2
+- EGM report: `cache/egm-2026-12-09/REPORT.md` (4 blockers, 12 majors, 11 minors) plus 8 raw reviewer files. Key citations re-checked against kit labels and data by the main session.
+- `PLAN.md` is now revision 2; `PLAN-rev1.md` keeps the post-council version. Decisions D17-D28 added.
+- Not adopted: dropping 375 px/dark checks and CHANGELOG (conflict with owner rules). Optional transforms (structured date refs) held until S0 shows the need.
+- Next: owner reads the plan and says "go". S0 needs the owner to put a Groq key in `.env`.
+
+## 2026-12-09: council review done, plan revised
+- Council transcript: `cache/council-2026-12-09/` (framed question, 5 advisors, 5 anonymous peer reviews, chairman verdict).
+- Plan revised to revision 1; pre-council draft kept as `PLAN-draft0.md`. Amendments A1-A5, D12-D16 in `decisions.md`.
+
+## 2026-12-09 03:10 IST: plan drafted
+- `PLAN.md` and `decisions.md` written. No code written yet.

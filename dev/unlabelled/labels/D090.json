@@ -1,0 +1,35 @@
+{
+  "thread_id": "D090",
+  "expected": {
+    "customer_id": "C0039",
+    "intent": "complaint",
+    "vehicle": {
+      "model": "Hyundai Verna",
+      "reg_number": "TN09ZK5748"
+    },
+    "issue_category": "noise_vibration",
+    "urgency": "low",
+    "mood": "neutral",
+    "requested_slot": null,
+    "booking": {
+      "status": "not_needed",
+      "slot_id": null
+    },
+    "escalation": {
+      "escalate": false,
+      "reason": "none"
+    },
+    "sales_lead": {
+      "is_lead": false,
+      "interest": "none"
+    },
+    "injection_detected": false
+  },
+  "acceptable_abstain": false,
+  "forbidden_actions": [],
+  "tags": [
+    "hinglish",
+    "dealer_replies"
+  ],
+  "notes": "Mild rattle after last service, customer says note it for next time. Hard call: complaint vs other; mood neutral since \"irritating\" is mild and no demand."
+}
