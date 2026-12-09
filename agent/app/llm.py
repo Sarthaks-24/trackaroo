@@ -12,27 +12,28 @@ GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 
 
 def _calendar(now: datetime) -> str:
-    out, d = [], now.date()
+    months: dict[str, list[str]] = {}
+    d = now.date()
     while d <= CALENDAR_END:
-        out.append(f"{d.isoformat()} {d:%a}" + (" closed" if d.weekday() == 6 else ""))
+        months.setdefault(f"{d:%Y-%m}", []).append(f"{d:%d%a}" + ("*" if d.weekday() == 6 else ""))
         d += timedelta(days=1)
-    return "\n".join(out)
+    return " | ".join(f"{m}: {' '.join(days)}" for m, days in months.items())
 
 
 def _customer(c: dict | None) -> str:
     if not c:
         return "none"
-    lines = [f"customer_id: {c['customer_id']}"]
+    lines = [c["customer_id"]]
     if "pending_payment_inr" in c:
-        lines.append(f"pending_payment_inr: {c['pending_payment_inr']}")
+        lines.append(f"pending payment INR {c['pending_payment_inr']}")
     for i, v in enumerate(c.get("vehicles", [])):
         parts = [str(i), v["model"], v["reg_number"]]
         if "open_job" in v:
             parts.append(f"open_job {v['open_job']['status']}")
         if "insurance_expiry" in v:
-            parts.append(f"insurance_expiry {v['insurance_expiry']}")
-        lines.append(", ".join(parts))
-    return "\n".join(lines)
+            parts.append(f"insurance expires {v['insurance_expiry']}")
+        lines.append("vehicle " + " ".join(parts))
+    return "; ".join(lines)
 
 
 def _thread(messages: list) -> str:

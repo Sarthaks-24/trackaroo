@@ -1,5 +1,12 @@
 # v1 status (newest first)
 
+## 2026-12-09 16:10 IST: S0 gate result
+- Gate passed: compose starts both services, stub agent returns schema-valid tickets (60/60, `schema_invalid` 0), missing env var exits naming it, 3 pytest tests pass. Commit `2e73aa3`.
+- Token probe, 20 tune threads, gpt-oss-120b, 0 429s, 0 parse failures. First prompt: 1433 mean (max 1566), intent 14/20. Main session trimmed the prompt (compact calendar, tighter guide): 1105 mean (max 1266), prompt 869, completion 236 of which reasoning 129, intent 16/20. Still over the 900 target (D31).
+- Groq `/models` for this key lists gpt-oss-120b and gpt-oss-20b, not llama-3.1-8b-instant. Tier-2 default becomes gpt-oss-20b (D30).
+- Tokens used on 12-09 so far: about 51K of 200K (two probes plus the first check). Remaining tune runs at about 44K each: 3 more.
+- S1 build agent started (tools client, rules, booking table, pipeline, trace API, tests).
+
 ## 2026-12-09 15:40 IST: "go" given, S0 started
 - Owner added `LLM_API_KEY` to `.env` (only that variable; non-secret defaults for `LLM_PROVIDER`, `LLM_MODEL`, `LLM_FALLBACK_MODEL`, `MOCK_TOOLS_URL` live in `docker-compose.yml`).
 - Prompt template written by the main session: `agent/app/prompts/extract.md` (§6.1 contract, placeholders NOW, CALENDAR, CUSTOMER, THREAD).

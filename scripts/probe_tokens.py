@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "agent"))
 from app.llm import call_llm, render_prompt  # noqa: E402
 
-MODEL = "openai/gpt-oss-120b"
+MODEL = os.environ.get("PROBE_MODEL", "openai/gpt-oss-120b")
 TPM = 8000
 
 
@@ -66,7 +66,7 @@ def main():
                      "reply": res["parsed"] if ok else res["raw"]})
         print(f"{tid}: total {total} (p {res['prompt_tokens']}, c {res['completion_tokens']}, r {res['reasoning_tokens']})")
         time.sleep(total / TPM * 60)
-    out = ROOT / "cache/v1/probe-2026-12-09.json"
+    out = ROOT / "cache/v1" / os.environ.get("PROBE_OUT", "probe-2026-12-09.json")
     out.write_text(json.dumps(rows, indent=1, ensure_ascii=False), encoding="utf-8")
     n = len(rows)
     tot = [r["total"] for r in rows]

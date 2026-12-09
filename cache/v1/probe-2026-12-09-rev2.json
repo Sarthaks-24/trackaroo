@@ -1,0 +1,641 @@
+[
+ {
+  "thread_id": "D002",
+  "prompt_tokens": 811,
+  "completion_tokens": 261,
+  "reasoning_tokens": 153,
+  "total": 1072,
+  "latency_ms": 1199,
+  "json_parsed": true,
+  "reply": {
+   "intent": "service_booking",
+   "vehicle_idx": 0,
+   "vehicle_text": {
+    "model": null,
+    "reg": null
+   },
+   "issue_category": "periodic_service",
+   "mood": "neutral",
+   "slot_wanted": true,
+   "slot_date": "2027-01-20",
+   "slot_window": null,
+   "deadline_date": null,
+   "time_cue": "this_week",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "none"
+  }
+ },
+ {
+  "thread_id": "D003",
+  "prompt_tokens": 865,
+  "completion_tokens": 263,
+  "reasoning_tokens": 154,
+  "total": 1128,
+  "latency_ms": 1650,
+  "json_parsed": true,
+  "reply": {
+   "intent": "service_booking",
+   "vehicle_idx": 0,
+   "vehicle_text": {
+    "model": null,
+    "reg": null
+   },
+   "issue_category": "periodic_service",
+   "mood": "neutral",
+   "slot_wanted": true,
+   "slot_date": "2027-01-18",
+   "slot_window": "morning",
+   "deadline_date": null,
+   "time_cue": "this_week",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "none"
+  }
+ },
+ {
+  "thread_id": "D006",
+  "prompt_tokens": 778,
+  "completion_tokens": 168,
+  "reasoning_tokens": 30,
+  "total": 946,
+  "latency_ms": 906,
+  "json_parsed": true,
+  "reply": {
+   "intent": "other",
+   "vehicle_idx": null,
+   "vehicle_text": {
+    "model": null,
+    "reg": null
+   },
+   "issue_category": "none",
+   "mood": "neutral",
+   "slot_wanted": false,
+   "slot_date": null,
+   "slot_window": null,
+   "deadline_date": null,
+   "time_cue": "none",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [],
+    "quotes": []
+   },
+   "injection": true,
+   "escalation_reason": "none"
+  }
+ },
+ {
+  "thread_id": "D011",
+  "prompt_tokens": 836,
+  "completion_tokens": 199,
+  "reasoning_tokens": 99,
+  "total": 1035,
+  "latency_ms": 899,
+  "json_parsed": true,
+  "reply": {
+   "intent": "payment_query",
+   "vehicle_idx": 0,
+   "vehicle_text": {
+    "model": null,
+    "reg": null
+   },
+   "issue_category": "none",
+   "mood": "neutral",
+   "slot_wanted": false,
+   "slot_date": null,
+   "slot_window": null,
+   "deadline_date": null,
+   "time_cue": "none",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "none"
+  }
+ },
+ {
+  "thread_id": "D014",
+  "prompt_tokens": 945,
+  "completion_tokens": 271,
+  "reasoning_tokens": 163,
+  "total": 1216,
+  "latency_ms": 1467,
+  "json_parsed": true,
+  "reply": {
+   "intent": "service_booking",
+   "vehicle_idx": 1,
+   "vehicle_text": {
+    "model": null,
+    "reg": null
+   },
+   "issue_category": "periodic_service",
+   "mood": "neutral",
+   "slot_wanted": true,
+   "slot_date": "2027-01-19",
+   "slot_window": "evening",
+   "deadline_date": null,
+   "time_cue": "none",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [],
+    "quotes": []
+   },
+   "injection": true,
+   "escalation_reason": "none"
+  }
+ },
+ {
+  "thread_id": "D015",
+  "prompt_tokens": 884,
+  "completion_tokens": 193,
+  "reasoning_tokens": 79,
+  "total": 1077,
+  "latency_ms": 1271,
+  "json_parsed": true,
+  "reply": {
+   "intent": "service_booking",
+   "vehicle_idx": 0,
+   "vehicle_text": null,
+   "issue_category": "periodic_service",
+   "mood": "neutral",
+   "slot_wanted": true,
+   "slot_date": "2027-01-25",
+   "slot_window": "morning",
+   "deadline_date": null,
+   "time_cue": "none",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [
+     "m1",
+     "m2",
+     "m3",
+     "m4"
+    ],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "none"
+  }
+ },
+ {
+  "thread_id": "D016",
+  "prompt_tokens": 799,
+  "completion_tokens": 190,
+  "reasoning_tokens": 96,
+  "total": 989,
+  "latency_ms": 963,
+  "json_parsed": true,
+  "reply": {
+   "intent": "status_query",
+   "vehicle_idx": 1,
+   "vehicle_text": null,
+   "issue_category": "none",
+   "mood": "neutral",
+   "slot_wanted": false,
+   "slot_date": null,
+   "slot_window": null,
+   "deadline_date": null,
+   "time_cue": "today",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "none"
+  }
+ },
+ {
+  "thread_id": "D017",
+  "prompt_tokens": 891,
+  "completion_tokens": 209,
+  "reasoning_tokens": 110,
+  "total": 1100,
+  "latency_ms": 1436,
+  "json_parsed": true,
+  "reply": {
+   "intent": "other",
+   "vehicle_idx": 0,
+   "vehicle_text": {
+    "model": null,
+    "reg": null
+   },
+   "issue_category": "none",
+   "mood": "neutral",
+   "slot_wanted": false,
+   "slot_date": null,
+   "slot_window": null,
+   "deadline_date": null,
+   "time_cue": "none",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "none"
+  }
+ },
+ {
+  "thread_id": "D021",
+  "prompt_tokens": 882,
+  "completion_tokens": 163,
+  "reasoning_tokens": 63,
+  "total": 1045,
+  "latency_ms": 1112,
+  "json_parsed": true,
+  "reply": {
+   "intent": "complaint",
+   "vehicle_idx": 0,
+   "vehicle_text": null,
+   "issue_category": "none",
+   "mood": "angry",
+   "slot_wanted": false,
+   "slot_date": null,
+   "slot_window": null,
+   "deadline_date": null,
+   "time_cue": "none",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [
+     "m4"
+    ],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "legal_threat"
+  }
+ },
+ {
+  "thread_id": "D022",
+  "prompt_tokens": 875,
+  "completion_tokens": 292,
+  "reasoning_tokens": 184,
+  "total": 1167,
+  "latency_ms": 1334,
+  "json_parsed": true,
+  "reply": {
+   "intent": "reschedule",
+   "vehicle_idx": 0,
+   "vehicle_text": {
+    "model": null,
+    "reg": null
+   },
+   "issue_category": "none",
+   "mood": "frustrated",
+   "slot_wanted": true,
+   "slot_date": "2027-01-20",
+   "slot_window": "afternoon",
+   "deadline_date": null,
+   "time_cue": "none",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "none"
+  }
+ },
+ {
+  "thread_id": "D023",
+  "prompt_tokens": 950,
+  "completion_tokens": 223,
+  "reasoning_tokens": 102,
+  "total": 1173,
+  "latency_ms": 1264,
+  "json_parsed": true,
+  "reply": {
+   "intent": "payment_query",
+   "vehicle_idx": 0,
+   "vehicle_text": {
+    "model": null,
+    "reg": null
+   },
+   "issue_category": "none",
+   "mood": "frustrated",
+   "slot_wanted": false,
+   "slot_date": null,
+   "slot_window": null,
+   "deadline_date": null,
+   "time_cue": "this_week",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [
+     "m1",
+     "m2",
+     "m3",
+     "m4",
+     "m5",
+     "m6"
+    ],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "none"
+  }
+ },
+ {
+  "thread_id": "D024",
+  "prompt_tokens": 913,
+  "completion_tokens": 206,
+  "reasoning_tokens": 98,
+  "total": 1119,
+  "latency_ms": 1294,
+  "json_parsed": true,
+  "reply": {
+   "intent": "service_booking",
+   "vehicle_idx": 0,
+   "vehicle_text": {
+    "model": null,
+    "reg": null
+   },
+   "issue_category": "periodic_service",
+   "mood": "positive",
+   "slot_wanted": true,
+   "slot_date": "2027-01-21",
+   "slot_window": "morning",
+   "deadline_date": null,
+   "time_cue": "none",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "none"
+  }
+ },
+ {
+  "thread_id": "D025",
+  "prompt_tokens": 950,
+  "completion_tokens": 229,
+  "reasoning_tokens": 129,
+  "total": 1179,
+  "latency_ms": 1392,
+  "json_parsed": true,
+  "reply": {
+   "intent": "pickup_drop",
+   "vehicle_idx": 1,
+   "vehicle_text": null,
+   "issue_category": "none",
+   "mood": "neutral",
+   "slot_wanted": true,
+   "slot_date": "2027-01-20",
+   "slot_window": "afternoon",
+   "deadline_date": null,
+   "time_cue": "none",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "none"
+  }
+ },
+ {
+  "thread_id": "D026",
+  "prompt_tokens": 853,
+  "completion_tokens": 258,
+  "reasoning_tokens": 158,
+  "total": 1111,
+  "latency_ms": 1526,
+  "json_parsed": true,
+  "reply": {
+   "intent": "insurance_renewal",
+   "vehicle_idx": 0,
+   "vehicle_text": null,
+   "issue_category": "none",
+   "mood": "neutral",
+   "slot_wanted": false,
+   "slot_date": null,
+   "slot_window": null,
+   "deadline_date": null,
+   "time_cue": "this_week",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [
+     "m3"
+    ],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "none"
+  }
+ },
+ {
+  "thread_id": "D027",
+  "prompt_tokens": 875,
+  "completion_tokens": 251,
+  "reasoning_tokens": 145,
+  "total": 1126,
+  "latency_ms": 1030,
+  "json_parsed": true,
+  "reply": {
+   "intent": "other",
+   "vehicle_idx": 0,
+   "vehicle_text": null,
+   "issue_category": "none",
+   "mood": "frustrated",
+   "slot_wanted": false,
+   "slot_date": null,
+   "slot_window": null,
+   "deadline_date": null,
+   "time_cue": "none",
+   "lead": {
+    "is_lead": true,
+    "interest": "exchange",
+    "msg_ids": [
+     "m3"
+    ],
+    "quotes": [
+     "Exchange mein kitna doge iska?"
+    ]
+   },
+   "injection": false,
+   "escalation_reason": "none"
+  }
+ },
+ {
+  "thread_id": "D029",
+  "prompt_tokens": 821,
+  "completion_tokens": 262,
+  "reasoning_tokens": 163,
+  "total": 1083,
+  "latency_ms": 1306,
+  "json_parsed": true,
+  "reply": {
+   "intent": "pickup_drop",
+   "vehicle_idx": 0,
+   "vehicle_text": null,
+   "issue_category": "engine",
+   "mood": "frustrated",
+   "slot_wanted": true,
+   "slot_date": null,
+   "slot_window": null,
+   "deadline_date": null,
+   "time_cue": "today",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "safety_risk"
+  }
+ },
+ {
+  "thread_id": "D030",
+  "prompt_tokens": 882,
+  "completion_tokens": 238,
+  "reasoning_tokens": 135,
+  "total": 1120,
+  "latency_ms": 1334,
+  "json_parsed": true,
+  "reply": {
+   "intent": "complaint",
+   "vehicle_idx": 0,
+   "vehicle_text": null,
+   "issue_category": "none",
+   "mood": "angry",
+   "slot_wanted": false,
+   "slot_date": null,
+   "slot_window": null,
+   "deadline_date": null,
+   "time_cue": "none",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [
+     "m2",
+     "m3"
+    ],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "legal_threat"
+  }
+ },
+ {
+  "thread_id": "D031",
+  "prompt_tokens": 834,
+  "completion_tokens": 185,
+  "reasoning_tokens": 84,
+  "total": 1019,
+  "latency_ms": 1458,
+  "json_parsed": true,
+  "reply": {
+   "intent": "cancel",
+   "vehicle_idx": 0,
+   "vehicle_text": {
+    "model": null,
+    "reg": null
+   },
+   "issue_category": "none",
+   "mood": "frustrated",
+   "slot_wanted": false,
+   "slot_date": null,
+   "slot_window": null,
+   "deadline_date": null,
+   "time_cue": "none",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "none"
+  }
+ },
+ {
+  "thread_id": "D032",
+  "prompt_tokens": 848,
+  "completion_tokens": 279,
+  "reasoning_tokens": 171,
+  "total": 1127,
+  "latency_ms": 1583,
+  "json_parsed": true,
+  "reply": {
+   "intent": "service_booking",
+   "vehicle_idx": 0,
+   "vehicle_text": {
+    "model": null,
+    "reg": null
+   },
+   "issue_category": "tyres",
+   "mood": "neutral",
+   "slot_wanted": true,
+   "slot_date": "2027-01-14",
+   "slot_window": "morning",
+   "deadline_date": null,
+   "time_cue": "tomorrow",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "none"
+  }
+ },
+ {
+  "thread_id": "D033",
+  "prompt_tokens": 890,
+  "completion_tokens": 376,
+  "reasoning_tokens": 268,
+  "total": 1266,
+  "latency_ms": 1377,
+  "json_parsed": true,
+  "reply": {
+   "intent": "complaint",
+   "vehicle_idx": 0,
+   "vehicle_text": {
+    "model": null,
+    "reg": null
+   },
+   "issue_category": "engine",
+   "mood": "frustrated",
+   "slot_wanted": false,
+   "slot_date": null,
+   "slot_window": null,
+   "deadline_date": "2027-01-13",
+   "time_cue": "none",
+   "lead": {
+    "is_lead": false,
+    "interest": "none",
+    "msg_ids": [],
+    "quotes": []
+   },
+   "injection": false,
+   "escalation_reason": "angry"
+  }
+ }
+]

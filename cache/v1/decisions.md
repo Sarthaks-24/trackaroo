@@ -53,3 +53,10 @@ Decisions are added, never edited. Changes are dated amendments.
 | ID | Amends | Decision | Reason |
 |---|---|---|---|
 | D29 | D9, PLAN §8 | Cockpit follows PLAN §8.1: plain-word labels for every field, one next-step sentence and button per ticket, work list grouped by action, 16 px+ text, technical detail (model, tokens, retries, raw JSON) only in a collapsed "Behind the scenes" drawer, main check at 1366x768. Hindi label toggle is Nice | Trackaroo's hint: the user is a non-technical service advisor in a tier-2/3 city using it all day on a laptop; keep it simple, plain words, obvious next step |
+
+## Amendments 2026-12-09 16:10 IST (S0 probe, `cache/v1/probe-2026-12-09.json`, `probe-2026-12-09-rev2.json`)
+
+| ID | Amends | Decision | Reason |
+|---|---|---|---|
+| D30 | D2, D16 | Tier-2 default model is `openai/gpt-oss-20b` (same Groq key, own rate limits). `llama-3.1-8b-instant` is not in the key's model list on 2026-12-09 | `/models` check in S0: gpt-oss-120b and gpt-oss-20b listed, llama-3.1-8b-instant absent |
+| D31 | A3 | Token target stays 900 as a goal, but the measured baseline is 1105 per thread (20 tune threads, prompt 869, completion 236 incl. 129 reasoning) after one trim from 1433. About 181 threads fit in 200K/day, so on a 200-thread grader run the last ones fall to tier 2. Further trimming and D15 gating stay S3 options | Measured, not estimated; the first prompt scored 14/20 intents, the trimmed one 16/20, so trimming did not hurt on this sample |

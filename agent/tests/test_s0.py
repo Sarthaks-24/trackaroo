@@ -38,4 +38,4 @@ def test_render_prompt_fills_placeholders_and_marks_sunday():
     thread = json.loads((ROOT / "dev/labelled/threads/D001.json").read_text(encoding="utf-8"))
     out = render_prompt(thread, None)
     assert "{{" not in out
-    assert "2027-01-17 Sun closed" in out
+    assert "17Sun*" in out and "18Mon " in out
