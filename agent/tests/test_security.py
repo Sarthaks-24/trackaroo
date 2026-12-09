@@ -67,7 +67,7 @@ def test_handover_body_limit_and_missing_ticket():
 
 def test_run_sample_cap_is_separate_from_baked_traces(monkeypatch):
     async def fake(thread):
-        return {"thread_id": thread["thread_id"]}
+        return {"thread_id": thread["thread_id"], "rules_fired": []}
     monkeypatch.setattr(main, "run_thread", fake)
     monkeypatch.setattr(main, "RUN_SAMPLE_CAP", 2)
     main._runs.update(day=None, n=0)

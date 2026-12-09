@@ -139,7 +139,10 @@ async def run_sample(sample_id: str):
         raise HTTPException(429, "Live runs are used up for today. Open a saved ticket instead.")
     _runs["n"] += 1
     thread = json.loads((_sample_dir() / f"{sample_id}.json").read_text(encoding="utf-8"))
-    return await run_thread(thread)
+    thread["thread_id"] = f"sample-{sample_id}"
+    trace = await run_thread(thread)
+    trace["rules_fired"].insert(0, f"sample_run:{sample_id}")
+    return trace
 
 
 def _web_dist() -> Path | None:
