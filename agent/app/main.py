@@ -57,10 +57,8 @@ app = FastAPI(title="Trackaroo service desk agent", lifespan=lifespan)
 @app.middleware("http")
 async def limit_body(request: Request, call_next):
     if request.method == "POST":
-        size = request.headers.get("content-length", "0")
-        if "transfer-encoding" in request.headers or not size.isdigit():
-            return JSONResponse({"detail": "Send a Content-Length header"}, 411)
-        if int(size) > MAX_BODY.get(request.url.path, MAX_BODY_DEFAULT):
+        size = request.headers.get("content-length", "")
+        if size.isdigit() and int(size) > MAX_BODY.get(request.url.path, MAX_BODY_DEFAULT):
             return JSONResponse({"detail": "Request body too large"}, 413)
     return await call_next(request)
 

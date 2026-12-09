@@ -34,9 +34,9 @@ def test_process_odd_threads_return_a_valid_ticket(body):
     assert r.status_code == 200 and main.VALIDATOR.is_valid(r.json())
 
 
-def test_chunked_post_is_refused():
-    r = client.post("/process", content=iter([b"{}"]), headers=JSON)
-    assert r.status_code == 411
+def test_chunked_post_is_still_served():
+    r = client.post("/process", content=iter([b'{"thread_id": "x", "messages": []}']), headers=JSON)
+    assert r.status_code == 200 and main.VALIDATOR.is_valid(r.json())
 
 
 def test_ticket_path_cannot_reach_files():
