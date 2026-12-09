@@ -6,11 +6,6 @@ Deadline: 2026-12-10 11:59 IST. Only commits made before it count. Aim to submit
 
 1. Spot-check the blind labels in `dev/unlabelled/labels/`. At least 10, starting with D066, D068, D073, D076, D082, D083, D086, D090, D091, D092. Compare each with its thread in `dev/unlabelled/threads/`. Tell me the count checked and any label you want changed. Labels are changed before the held-out run, never after it.
 2. Put the key for the final runs in `E:\Trackaroo\.env` as `LLM_API_KEY=...` (Groq console, API keys). Do not paste it into chat. Tell me when it is done.
-3. Stop the stray mock tools server if it is still running:
-
-```powershell
-Stop-Process -Id 6416
-```
 
 ## 2. Final runs (Claude does these once the key is in)
 

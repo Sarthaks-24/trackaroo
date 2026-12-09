@@ -10,12 +10,6 @@ Deadline: 2026-12-10 11:59 IST. Only commits before it count. Aim to submit the 
 
 1. Spot-check at least 10 blind labels in `dev/unlabelled/labels/` against `dev/unlabelled/threads/`: D066, D068, D073, D076, D082, D083, D086, D090, D091, D092. Note the count checked and any label you want changed. Change labels only now, never after the held-out run.
 2. Get a Groq key with fresh budget (the current key is nearly spent until 05:30 IST on 12-10). Put it in `E:\Trackaroo\.env` as `LLM_API_KEY=...`. Do not paste it into chat.
-3. Stop the leftover mock tools server (PID 6416) if it still runs:
-
-```powershell
-Stop-Process -Id 6416
-```
-
 Note: build leftovers were cleaned on 2026-12-09 (`web/node_modules`, `web/dist`, Docker images and build cache). Before running tests locally, run `cd web && npm ci && npm run build`; without `web/dist` 5 static-serving tests skip (357 pass, 5 skipped instead of 362). `docker compose up --build` builds the web app itself.
 
 ### B. In the new session, paste this
